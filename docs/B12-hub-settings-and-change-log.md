@@ -104,3 +104,13 @@ Dropped: a trial of the UFH relay as boiler relay (it would open the UFH valve a
 
 - **Play room schedule trial (from 12 Nov):** 18.5 °C 06:00-08:30 and 16:30-22:00 (was 17 °C from 18:00), plus a Sat/Sun period overlapping the Dining room's midday UFH (15 Nov), to cut heat loss up the open stairs from the Dining room. Review ~Wed 18 Nov.
 - **UFH manifold dial gauge** (pump outlet to flow manifold) read 1.15 bar running vs ~1.27 bar at the boiler two floors above; expected ~1.8 bar static plus pump head: likely reading low or stuck. Check with the pump off against HA's boiler pressure; a manifold pressure sensor will replace it.
+
+## Change log 27-29 Nov 2026
+| When | Change | Why / result |
+|---|---|---|
+| 27 Nov 14:42-21:37 | Gateway: larger unmarked antenna, then original back | Worse on most devices ([B11 §8](B11-rf-health-and-hub-checks.md#8-gateway-antenna-27-29-nov-2026)) |
+| 28 Nov ~13:15 | Gateway: 868 MHz 3 dBi antenna | Kept: median +4 dB, none below −80 |
+| 28 Nov ~16:35 | Both controllers: new NiMH cells (2000-2400 mAh) | Old downstairs cells were >2500 mAh (outside spec) |
+| 28 Nov 09:55 | Boiler flow 65 °C (plant side) | Evening overshoot in the UFH rooms gone (Dining peak 20.0 → 19.4 at 19.5) ([plant doc 16 §13](https://github.com/the-control-cabinet/heating-plant-monitoring-esphome/blob/main/docs/16-boiler-states-short-cycling-and-v3.md#13-verdicts-27-29-nov-pump-at-100--kept-flow-at-65-c-kept)) |
+
+Decided: the downstairs UFH relay is **not** trialled as the boiler relay (it would open the UFH valve and run the manifold pump on every right cylinder reheat); UFH-only short calls wait for Phase 3.

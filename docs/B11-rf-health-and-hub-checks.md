@@ -66,3 +66,29 @@ Package [config/ha-ramses-device-not-heard.yaml](../config/ha-ramses-device-not-
 - **Why nothing alerted:** the RAMSES not-heard check needs 3 hours of silence and then messages the phone only at 08:05. The controller's own fault was visible in Home Assistant through the **cloud integration** (`status.activeFaults` on the hot water entity), but nothing watched it.
 - **Fix:** relay refitted 22:13; it was heard at once, the fault cleared, and a 1-hour boost reheated the cylinder. A new **Evohome hub faults** alert now passes on any fault either controller reports (relay lost, battery, sensor) within one cloud update: [plant doc 15](https://github.com/the-control-cabinet/heating-plant-monitoring-esphome/blob/main/docs/15-alerts.md#changes-19-nov-2026). Its first "all cleared" message arrived after the refit.
 - **Lesson:** the controller that depends on a device knows first. Radio-silence monitoring stays as the second line (it covers devices the controller only hears occasionally).
+
+## 8. Gateway antenna (27-29 Nov 2026)
+
+The gateway stick hears some devices at −80 dBm (enough, with little margin). Two antenna changes, same stick position, judged from the device-health card (last RSSI per device):
+- **A larger unmarked antenna (27 Nov 14:42 → 21:37): worse** on most devices (e.g. Master en-suite HR92 −74 → −87, office HR92 −54 → −64, the boiler relay −60 → −69). Most likely a 2.4 GHz Wi-Fi antenna, tuned for the wrong band. Original refitted.
+- **An 868 MHz 3 dBi SMA antenna (28 Nov ~13:15): kept.** Overnight (29 Nov ~09:20) vs the original (28 Nov 09:42):
+
+| Device | Original | 868 MHz antenna |
+|---|---|---|
+| Left cylinder CS92 (07:000001) | −80 | **−57** |
+| Boiler relay, upstairs (13:000002) | −67 | **−55** |
+| Dining T87RF | −80 | **−68** |
+| Play room T87RF | −80 | −79 |
+| Master bedroom HR92 | −79 | −75 |
+| Master en-suite HR92 | −71 | −63 |
+| Master en-suite T87RF | −63 | −74 |
+| Bedroom 3 T87RF | −52 | **−36** |
+| Bedroom 3 en-suite HR92 | −45 | −62 |
+| Lounge T87RF | −58 | −65 |
+
+15 of 20 compared devices stronger, **median +4 dB, none below −80** (three were at −80). Single readings swing ±5-10 dB (one −87 the first afternoon was a one-off). ramses_cc's own weak-signal notice lists the remaining weakest (Play room T87RF, Master bedroom HR92, a Guest en-suite T87RF at −83); all are heard normally.
+
+**Lessons:** buy antennas by band (868 MHz), not by size; judge on many devices and a full night, not one reading.
+
+## 9. Controller batteries (28 Nov 2026)
+Both controllers re-celled with **AA NiMH 2000-2400 mAh**, the only cells the manual allows (the dock charger is sized for them). The downstairs controller's old cells were **over 2500 mAh**, outside the specification, which explains why it never seemed to charge fully on its dock. Wall stats and HR92s stay on lithium or alkaline (not NiMH). No battery-low flags anywhere (27 Nov check).

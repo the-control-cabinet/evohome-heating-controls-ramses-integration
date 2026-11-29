@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.13.0] - 2026-11-29
+- B11 §8: gateway antenna: an unmarked larger antenna was worse; an 868 MHz 3 dBi antenna kept (15/20 devices stronger, median +4 dB, none below −80). §9: controller cells (2000-2400 mAh NiMH; the old >2500 mAh cells explain the downstairs controller never charging fully).
+- B12: change log 27-29 Nov; UFH-relay-as-boiler-relay trial ruled out.
+
 ## [1.12.1] - 2026-11-27
 - B12: Dining weekday morning setpoint 19.0 → 19.5 °C (26 Nov 19:33) and its first morning (19.2 held vs 18.4).
 
