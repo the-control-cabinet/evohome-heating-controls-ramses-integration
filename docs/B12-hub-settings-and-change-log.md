@@ -114,3 +114,25 @@ Dropped: a trial of the UFH relay as boiler relay (it would open the UFH valve a
 | 28 Nov 09:55 | Boiler flow 65 °C (plant side) | Evening overshoot in the UFH rooms gone (Dining peak 20.0 → 19.4 at 19.5) ([plant doc 16 §13](https://github.com/the-control-cabinet/heating-plant-monitoring-esphome/blob/main/docs/16-boiler-states-short-cycling-and-v3.md#13-verdicts-27-29-nov-pump-at-100--kept-flow-at-65-c-kept)) |
 
 Decided: the downstairs UFH relay is **not** trialled as the boiler relay (it would open the UFH valve and run the manifold pump on every right cylinder reheat); UFH-only short calls wait for Phase 3.
+
+## Zone heat demand, 12-29 Nov 2026 (from long-term statistics)
+| Downstairs (underfloor) | Mean demand | Upstairs (radiators) | Mean demand |
+|---|---|---|---|
+| Dining | 29 % | Play Room | 29-39 % (kept warm on purpose as a buffer above the Dining room) |
+| Family Room | 23 % | Bedroom 3 En-suite | 7-9 % |
+| Hall | ~12 % | Bedroom 3 | 4-12 % |
+| Lounge | ~12 % | Master Bedroom | 5 % |
+| Kitchen | ~10 % | Landing, Bedroom 2 and its en-suite, Office | ≤6 % |
+| Utility | 7 % → 0 from 18 Nov | Guest Bedroom, Guest Bathroom, Studio | 0 (long-standing 12 °C permanent overrides) |
+
+- **UFH controller demand:** 58 % before and through the 14-17 Nov mapping fix, 36-39 % after it.
+- **Master En-suite:** its TRV isn't fitted to the towel rail, which is fully open as the interim bypass load. Its demand reads 0.
+- **Stored hot water demand:** 21 % → 6 % from 18 Nov.
+
+## Change log 30 Nov-1 Dec 2026
+| When | Change | Why / result |
+|---|---|---|
+| 30 Nov 09:25 → 2 Dec morning | Six downstairs zones held at 12 °C, with the underfloor manifold isolated at its flow and return valves | Leak location test ([plant doc 04](https://github.com/the-control-cabinet/heating-plant-monitoring-esphome/blob/main/docs/04-pressure-and-leak-diagnosis.md)); an automation watched for the underfloor relay. Overrides cancelled at the end. |
+| 1 Dec ~13:40 | Both hot water sensor transmitters (07:000001 left, 07:000002 right) moved onto pattress boxes with trunking; probe leads extended | Tidy. Both reported straight after; the right one briefly logged a sensor fault (13:17-13:33) while disconnected |
+
+No hub settings were changed.

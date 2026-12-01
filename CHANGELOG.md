@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.14.0] - 2026-12-01
+- B12: zone heat demand 12-29 Nov from long-term statistics; change log 30 Nov-1 Dec (underfloor isolation test with the downstairs zones at 12 °C; transmitters moved). No hub settings changed.
+- A3: transmitters on pattress boxes, probe leads extended, sensor-failure fault while disconnected.
+- README: latest and still open.
+
 ## [1.13.0] - 2026-11-29
 - B11 §8: gateway antenna: an unmarked larger antenna was worse; an 868 MHz 3 dBi antenna kept (15/20 devices stronger, median +4 dB, none below −80). §9: controller cells (2000-2400 mAh NiMH; the old >2500 mAh cells explain the downstairs controller never charging fully).
 - B12: change log 27-29 Nov; UFH-relay-as-boiler-relay trial ruled out.
