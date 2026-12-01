@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.15.0] - 2026-12-01 (batch 22)
+- **README restructured:** headline results and where it stands up front; the dated story moved to the new [docs/J1 project journal](docs/J1-project-journal.md).
+- **Corrections:** known plant issues (8 tundish events, one merged leak row with what has been ruled out, lagging part 1, bypass interim); the gateway connectivity section closed (stall decoded, moved to the landing, antenna); results and roadmap ticked (Stage 1a, opto board, pump P1 and flow 65 °C, legionella at 60 °C, fault history read); ramses_cc 0.61.4 in the diagram; gateway issue #50 vs PR #44; boiler supply flex earth added to the safety roadmap.
+- **Privacy:** two unmasked hot water sensor IDs removed from the repository history.
+- Spelling: Centerstore (Center's cylinder range).
+
 ## [1.14.0] - 2026-12-01
 - B12: zone heat demand 12-29 Nov from long-term statistics; change log 30 Nov-1 Dec (underfloor isolation test with the downstairs zones at 12 °C; transmitters moved). No hub settings changed.
 - A3: transmitters on pattress boxes, probe leads extended, sensor-failure fault while disconnected.
@@ -61,7 +67,7 @@
 ## [1.6.0] - 2026-11-11
 - A6: measured short cycling without a bypass (starts, burn lengths, ΔT by condition) and the Ideal manual's bypass requirement; interim options.
 - New B9: advanced load scaling Normal → Partial (F9 valve demand and optimum-start leads before/after); the Lounge UFH fault (red sensor slot and heat-going-elsewhere leads).
-- A3: CS92 heat-transfer paste, stratification measured with the plant-monitoring outlet NTCs, left/right reheat difference, Centre Store settings (3.5 bar pressure reducing valve and pre-charge, 6 bar expansion relief valve), probe lead extension.
+- A3: CS92 heat-transfer paste, stratification measured with the plant-monitoring outlet NTCs, left/right reheat difference, Centerstore settings (3.5 bar pressure reducing valve and pre-charge, 6 bar expansion relief valve), probe lead extension.
 - D1 roadmap: heating-behaviour items and HA notifications.
 
 ## [1.5.0] - 2026-11-06
@@ -100,7 +106,7 @@
 - Cylinder high-limit cut-out safety check closed (verified in series on both cylinders).
 - Design record corrected: UFH relay drives the UF zone valve; TF/MF heads fitted but disconnected with override latched; hot-water relays switch the TS715Si output, so the timer gates hot water.
 - A3: CS92 location (top pocket of the element head), heat paste, Cotherm history, cylinder stats as an upper limit.
-- Roadmap: bypass, valve position, re-energisation checks and the junction box tidy-up; opto inputs re-scoped. "Center Store" corrected to "Centre Store".
+- Roadmap: bypass, valve position, re-energisation checks and the junction box tidy-up; opto inputs re-scoped. "Centerstore" corrected to "Centerstore".
 
 ## [1.1.1] - 2026-10-28
 - Links to the now-published heating plant monitoring repo.

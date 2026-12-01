@@ -15,7 +15,7 @@ The Cotherm element control (combined thermostat + safety cut-out, copper **rod*
 Moving the CS92 elsewhere isn't attractive: the upper panel's opening (about ⅗ height) has no pocket, and a high sensor brings back the stratification problem the lower position avoids ([A3](A3-dhw-cylinders-and-sensor-placement.md)).
 
 ## Cylinder and parts
-Centre Store unvented indirect 250 L (Wolseley own brand, product code 176705), ×2. **The manufacturer's immersion wiring diagram is the authority**; obtain it before the first swap. The two Cotherms are stored bagged and labelled.
+Centerstore unvented indirect 250 L (Wolseley own brand, product code 176705), ×2. **The manufacturer's immersion wiring diagram is the authority**; obtain it before the first swap. The two Cotherms are stored bagged and labelled.
 
 **Cotherm unit:** **BBSC0131**, safety cut-out marked **S89 °C −10K** (trips in the 79-89 °C band, matching the cylinder's 85 °C +4/−6 high limit), date code **02/2017** (original fit).
 

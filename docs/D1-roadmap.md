@@ -39,7 +39,7 @@
 | Switched lives | Disconnected from the boiler so only one control path is active (no BDR91 vs OpenTherm conflict) |
 | Logic | Weather compensation, load compensation from zone demand, then **advanced PID** (anti-windup, rate limits, minimum on and off times) |
 | Safety | Boiler-side work done by a competent person and Gas Safe where required; a documented way back to BDR91 control |
-| Portfolio links | #8 PID control, #4 optimum start/stop, #6 alarm and trend strategy |
+| Portfolio links | PID control (step D), optimum start/stop (step C), alarm and trend strategy |
 
 ## Plant room: physical works (to do soon)
 

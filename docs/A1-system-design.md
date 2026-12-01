@@ -10,7 +10,7 @@
 | Boiler | **Ideal Logic+ S30** (system boiler) |
 | Hydronic layout | **S-plan**: 230 V switched-live control, separate circuits for radiators, underfloor and two hot-water cylinders |
 | Heat emitters | Radiators (first/second floor), wet underfloor heating (ground floor) |
-| Hot water | **Two unvented indirect cylinders** (Centre Store 250 L), "left" and "right" |
+| Hot water | **Two unvented indirect cylinders** (Centerstore 250 L), "left" and "right" |
 | Original controls | Basic room stat wiring plus a hot water timer box in another room |
 | Smart controls | Honeywell **Evohome**, self-installed in **2018** |
 

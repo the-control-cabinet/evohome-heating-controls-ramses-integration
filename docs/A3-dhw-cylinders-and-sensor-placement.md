@@ -6,7 +6,7 @@
 
 | Item | Detail |
 |---|---|
-| Model | **Centre Store** unvented indirect, **250 L**, product code 176705 (× 2: left and right) |
+| Model | **Centerstore** unvented indirect, **250 L**, product code 176705 (× 2: left and right) |
 | Heat source | Boiler primary circuit through the indirect coil, switched by a 2-port zone valve per cylinder |
 | Backup | Immersion heater (normally off; for boiler failure only) |
 | Terminal boxes | Two on the front: one at about **¼ height** (immersion element and its thermostat pocket) and one at about **⅗ height** (a circular opening onto the cylinder shell: **no pocket**, no electrics) |
@@ -61,7 +61,7 @@ The pressure gauges and drip sensors together diagnose the current tundish drips
 
 | Item | Value |
 |---|---|
-| Model | Centre Store unvented indirect 250 L (Wolseley, product code 176705) |
+| Model | Centerstore unvented indirect 250 L (Wolseley, product code 176705) |
 | Max mains pressure | 16 bar |
 | Operating pressure / pressure reducing valve | 3.5 bar |
 | Rated pressure | 7 bar |
@@ -83,7 +83,7 @@ The pressure gauges and drip sensors together diagnose the current tundish drips
 - **Heat-transfer paste** added to both CS92 probes: the pockets are wider than the probes, so the gap was air. A thin coat on the probe, pushed home and nudged against the pocket wall, makes the probe follow the water faster (visible during reheats, not at steady temperature).
 - **Stratification** is now measured: plant-monitoring outlet NTCs at the top, the CS92 at the bottom. After morning showers: top ~45-49 °C, bottom ~14-15 °C. The CS92's low position means Evohome reheats by **volume used**, and the reheat itself mixes the cylinder back to ~58 °C. Overnight loss at the bottom probe ~5 K in ~10 h.
 - **Left vs right:** the left cylinder's bottom peaked ~51 °C against ~56 °C on the right. Being checked: probe contact (paste) versus the cylinder's own stat (dial 1-5 = 30-70 °C, position 4 ≈ 60 °C) cutting off before Evohome's 58 °C. Test: relay still on while that cylinder stops warming.
-- **Centre Store Unvented Indirect 250 L settings** (installation manual): pressure reducing valve **3.5 bar**, vessel pre-charge **3.5 bar** (24 L), expansion relief **6 bar**, T&P **90 °C / 10 bar**. Intermittent expansion-valve discharge on warm-up = vessel charge below 3.5 bar. Both vessels and relief valves replaced 11 Nov.
+- **Centerstore Unvented Indirect 250 L settings** (installation manual): pressure reducing valve **3.5 bar**, vessel pre-charge **3.5 bar** (24 L), expansion relief **6 bar**, T&P **90 °C / 10 bar**. Intermittent expansion-valve discharge on warm-up = vessel charge below 3.5 bar. Both vessels and relief valves replaced 11 Nov.
 - **Probe leads** extended ~2 m (18 AWG twin, Wagos; out of Honeywell's 1.5 m spec but electrically negligible for a resistive probe), transceivers on backplates near the cylinders.
 
 ## Addendum, 11 Nov 2026 (evening): probe position, stratification readings and legionella
@@ -92,7 +92,7 @@ Cross-reference: [plant monitoring, doc 14](https://github.com/the-control-cabin
 from heating-plant-monitoring-esphome docs/14).
 
 ### Context
-- Two Centre Store Unvented Indirect 250 L cylinders. Each has one usable sensor pocket, low down
+- Two Centerstore Unvented Indirect 250 L cylinders. Each has one usable sensor pocket, low down
   (about a quarter of the way up). The upper panel has a sensor housing but no pocket behind it.
 - The Evohome CS92A probes (07:000001 left, 07:000002 right) took over the pockets used by the
   immersion thermostats, so the immersions were isolated and labelled "disconnected".

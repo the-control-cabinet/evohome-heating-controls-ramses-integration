@@ -8,44 +8,20 @@
 ![Integration](https://img.shields.io/badge/HA-ramses__cc%200.61.4-41BDF5?logo=homeassistant)
 ![Status](https://img.shields.io/badge/Status-Live%20%E2%80%A2%20schedule%20writes%20reported%20upstream-yellowgreen)
 
-> **The short version**
-> - **2018, install:** I designed and installed Evohome myself:
->   - two controllers, radiators and underfloor
->   - 14 TRVs and 16 wall stats
->   - an HCC80R underfloor controller
->   - two DHW kits
->   - four BDR91 relays wired into the existing S-plan junction box, with the boiler untouched
-> - **August 2026, cloud:** brought into Home Assistant through **Honeywell's cloud**, with a custom-component workaround so both controllers appeared.
-> - **The cloud's limits** (polling, rate limits, no device-level data) led me to the 868 MHz radio and a **RAMSES-II gateway**.
-> - **The fault:** the day after the gateway's first set-up, **every zone on both controllers locked to 5 °C**. Eight hypotheses, each tested at the next schedule switchpoint, and an icon comparison led to a zone-by-zone rebuild that fixed it. A **packet-log audit** then showed the gateway never sent the offending command.
-> - **Rebuilt integration:** the released MQTT mode, a hand-written system schema, an upgrade to fix an underfloor bug, and **transmit enabled only after the audit**.
-> - **October 2026, site survey:** after a Resideo controls wiring course, I isolated the plant and traced the junction box terminal by terminal. It corrected the design record (the UFH relay still drives its zone valve; the hot-water timer still gates both cylinders), **closed the cylinder cut-out safety check**, found a **missing automatic bypass**, and produced an as-built vs Evohome map with a reversal procedure.
-> - **November 2026, gateway stall solved:** the gateway kept going deaf while Wi-Fi and MQTT stayed up. Serial logging and backtraces decoded against the firmware's symbols traced it to a **stuck transmit**; a local build with the upstream PR #44 fix ran **two nights with no stalls** ([B6](docs/B6-gateway-reliability.md)).
-> - **Underfloor demand decoded:** the integration's UFH demand sensors mixed two differently numbered messages. Decoding them gave **trustworthy zone and output sensors** and showed how steeply the controller scales the UFH valve ([B8](docs/B8-ufh-demand-decoding.md)).
-> - **Measuring behaviour:** short cycling without a bypass (37 starts by mid-afternoon on a UFH-only day; [A6](docs/A6-pump-overrun-and-bypass.md)), advanced load scaling Normal → Partial and its effect on the UFH valve and optimum start, a Lounge UFH fault traced to after the HCC80R ([B9](docs/B9-ufh-and-radiator-behaviour.md)), and cylinder stratification with the CS92s pasted ([A3](docs/A3-dhw-cylinders-and-sensor-placement.md)).
-> - **November 2026, hot water:** new expansion vessels fitted; with the plant monitoring's gauges and outlet NTCs, the **low CS92 pocket was assessed** (tops ~56-58 °C after reheats: adequate; pros and cons, stratification artefacts and the **legionella** options in [A3](docs/A3-dhw-cylinders-and-sensor-placement.md#addendum-11-nov-2026-evening-probe-position-stratification-readings-and-legionella)); hot water windows widened to 06:00-08:30 and 18:30-21:00 after the old window cut a reheat short.
-> - **Radio reception:** from its current position the gateway misses many reports (CS92 temperatures in ~10 K steps every ~25 min; a hub's hot water "off" reaching HA ~8 min late), so it was **moved to the landing** on 12 Nov; the controllers' own RF check then showed every controller-to-device link at 5/5: the weak figures are the gateway's view only ([B11](docs/B11-rf-health-and-hub-checks.md)).
-> - **Underfloor fault found:** the installer's Lounge/Family loop labels were swapped; rebinding the HCC80R zones fixed the cold Lounge ([B9](docs/B9-ufh-and-radiator-behaviour.md#addendum-12-16-nov-2026)).
-> - **Schedules from Home Assistant:** a card to view, snapshot and edit both controllers' schedules. A hot water write reported success but the controller **rejected it** (final ack `FF`); decoding showed the library sends one byte differently from the controllers' own records. Reading is now verified from the controllers' data; hot water writes are off and the bug is **reported upstream** (ramses_cc #1427) ([B10](docs/B10-schedules-in-home-assistant.md)).
-> - **Settings with a change log:** hot water at **60 °C** on both controllers, hot water priority off, weather features per room, each change time-stamped for review ([B12](docs/B12-hub-settings-and-change-log.md)).
-> - **Gateway antenna (29 Nov):** an 868 MHz antenna lifted 15 of 20 devices (median +4 dB, none left at −80); a larger unmarked one had made things worse ([B11 §8](docs/B11-rf-health-and-hub-checks.md#8-gateway-antenna-27-29-nov-2026)).
-> - **Advanced load scaling off for the underfloor (17 Nov):** two mornings of data showed it holding the UFH relay at ~49 % duty while zones asked ~78 %. Disabled: the next morning the relay ran 195 minutes instead of 96 and the rooms finished warmer despite a colder start ([B9](docs/B9-ufh-and-radiator-behaviour.md#addendum-17-18-nov-2026-als-off-and-the-hcc80r-bindings)).
-> - **HCC80R bindings cleaned up:** stray sensor bindings from the old setup were driving two spare outputs; cleared, with lessons on the controller's two binding slots and checking the hub's zone before binding ([B9](docs/B9-ufh-and-radiator-behaviour.md#hcc80r-binding-lessons-17-nov)). The output broadcast then got shorter, which the decoder now handles ([B8](docs/B8-ufh-demand-decoding.md#7-addendum-14-17-nov-2026-new-output-map-and-a-broadcast-that-got-shorter)).
-> - **Junction box Stage 1a (17 Nov):** every joint rebuilt in Wagos with core markers, the opto taps for the plant monitoring landed, and the radiator relay joint (W8) built early so its opto input works now ([A4 §8](docs/A4-junction-box-survey-and-wiring.md#8-stage-1a-as-built-17-nov-2026)). Per-device "not heard" monitoring for every RAMSES device ([B11](docs/B11-rf-health-and-hub-checks.md#6-per-device-not-heard-monitoring-16-nov)).
-> - **The steep demand curve is Evohome's own (19 Nov):** packet logs from both controllers show the same zone-to-relay curve in both roles with load scaling off (e.g. zones at ~60 % → relay ~23 % = 4.6 min per 20-minute cycle), following the **highest** zone; the binding is correct. On mild mornings the screed can't catch up, so HA deciding the UFH relay from real zone demands becomes part of the OpenTherm plan ([B8 §8](docs/B8-ufh-demand-decoding.md#8-addendum-19-nov-2026-the-curve-is-evohomes-own-not-the-binding-or-load-scaling), [D1](docs/D1-roadmap.md)).
-> - **Lounge door-end loop fixed down to the part (19 Nov):** a swap test between zone 2's two ports showed the fault followed the actuator; it then read open circuit at its bare cores. Everything else proven good; replacement ordered ([B9](docs/B9-ufh-and-radiator-behaviour.md#addendum-19-nov-2026-the-lounge-door-end-loop-a-failed-actuator)).
-> - **A relay left unpowered (19 Nov):** the controller logged the lost hot water relay within 10 minutes, but nothing passed it on; a hub-fault alert now does ([B11 §7](docs/B11-rf-health-and-hub-checks.md#7-a-hot-water-relay-left-unpowered-19-nov)). **The bypass, refined:** required for the zone valve heads and helps flow-starved burns, but adds no load; two open-load trials started ([A6](docs/A6-pump-overrun-and-bypass.md#addendum-19-nov-2026-what-the-bypass-will-and-wont-fix)).
-> - **Lounge actuator replaced; open loop closed as a cure (21-22 Nov):** the new actuator opens and closes as it should. An A/B test and three days of burns showed an open UFH loop doesn't stop UFH-only short cycling; that needs control-side changes ([B9](docs/B9-ufh-and-radiator-behaviour.md#addendum-20-22-nov-2026-actuator-replaced-the-open-loop-closed-as-a-cure-the-dining-sensor)).
-> - **The Dining "shortfall" was partly its sensor (22 Nov):** the wall stat sat in the stairwell downdraught; moved, and the setpoint trial ended, one change at a time ([B12](docs/B12-hub-settings-and-change-log.md)).
-> - **HA 2026.11 (21 Nov):** core Evohome moved to evohome-async 3.1.0, so the second-controller copy was rebuilt from the new release before updating, with a script and a standing check ([B4](docs/B4-upgrade-and-known-issues.md#home-assistant-202611-and-the-evohome_1-copy-21-nov-2026)).
-> - **Which relay fires the boiler (26 Nov):** the upstairs radiator BDR91 is bound as the **boiler relay** (on the same second as the left hot water relay, off 5 min before it, never under 5 min), while the downstairs UFH BDR91 is a **heating zone valve** with no minimum on time (48-s pulses near setpoint). An afternoon hot water test with no radiator calling proved it. Plan: keep it until the radiator valve heads are re-powered, then both controllers on standard S-plan zone-valve binding, then HA/OpenTherm sets its own minimum on time ([B12](docs/B12-hub-settings-and-change-log.md#relay-roles-and-the-binding-plan-26-nov-2026)).
-> - **Dining and the Play room (23-26 Nov):** the sensor move made no difference; the Play room at 19 °C closed the Dining evening gap; mornings still plateau ~0.5 °C short while the UFH relay runs 4-5 min per 20 ([B9](docs/B9-ufh-and-radiator-behaviour.md#addendum-23-26-nov-2026-the-dining-morning-plateau-the-play-room-and-48-second-ufh-pulses)). Schedules recorded from both controllers on 23 Nov ([data](data/evohome-schedules-record-2026-11-23.txt)).
-> - **Zone demand and the leak test (29 Nov-1 Dec):** demand per zone from long-term statistics: Dining and Family lead downstairs, the Play Room upstairs by design. A two-night underfloor isolation test, with the downstairs zones held at 12 °C, locates the plant's slow leak. Hot water sensor transmitters were moved onto pattress boxes ([B12](docs/B12-hub-settings-and-change-log.md#zone-heat-demand-12-29-nov-2026-from-long-term-statistics), [A3](docs/A3-dhw-cylinders-and-sensor-placement.md#update-1-dec-2026-transmitters-on-pattress-boxes)).
-> - **Still open:** the junction box earth bar, Stage 1b tidy and the hot water relays onto pattress boxes; the official gateway firmware fix (upstream #50); the schedule write fix (upstream #1427, then one verified zone test write); the bypass (plumber); Phase 2 relay rebind after the bypass.
+> **The short version:** a two-controller Evohome system I designed and installed in 2018 (14 TRVs, 16 wall stats, an HCC80R underfloor controller, two hot water kits, four BDR91 relays in the existing S-plan junction box, boiler untouched), brought into Home Assistant in 2026: first through Honeywell's cloud, then locally over the 868 MHz RAMSES-II radio.
+>
+> **Headline results:**
+> - **A fault case study:** every zone on both controllers locked to 5 °C. Eight hypotheses tested at the next switchpoint, an icon comparison and a zone-by-zone rebuild fixed it; a packet-log audit cleared the new gateway ([Part C](#4-part-c--fault-case-study-the-permanent-5-c-override)).
+> - **A gateway RF stall decoded to a stuck transmit** from serial backtraces; a local build with the upstream fix ran two nights with no stalls ([B6](docs/B6-gateway-reliability.md)). Moved to the landing and given an 868 MHz antenna: 15 of 20 devices improved ([B11](docs/B11-rf-health-and-hub-checks.md)).
+> - **Underfloor demand decoded** from two differently numbered messages, showing Evohome's own steep zone-to-relay curve. **Advanced load scaling off** doubled the UFH relay's morning run (96 → 195 min) and the rooms finished warmer ([B8](docs/B8-ufh-demand-decoding.md), [B9](docs/B9-ufh-and-radiator-behaviour.md)).
+> - **Relay roles proven from data:** the upstairs radiator BDR91 is the boiler relay; the UFH BDR91 is a zone valve giving 48 s pulses. That explains much of the short cycling and sets the rebind plan ([B12](docs/B12-hub-settings-and-change-log.md#relay-roles-and-the-binding-plan-26-nov-2026)).
+> - **A schedule write that reported success but changed nothing** traced to one byte the library packs differently; reported upstream (ramses_cc #1427) and every write now verified from the controllers' own data ([B10](docs/B10-schedules-in-home-assistant.md)).
+>
+> **Where it stands (1 Dec 2026):** live and local; settings changed one at a time with a change log ([B12](docs/B12-hub-settings-and-change-log.md)). **Still open:** junction box earth bar and Stage 1b tidy (hot water relays onto pattress boxes); the official gateway firmware fix (issue #50, fix from PR #44); the schedule write fix (#1427), then one verified test write; the automatic bypass (plumber); the Phase 2 relay rebind after the bypass. The dated story is in the [project journal](docs/J1-project-journal.md).
 
 > **Device IDs are masked.** Real RAMSES-II addresses are replaced with consistent placeholders that keep the device-type prefix (`01:000001` = controller 1, `04:…` = TRV, `34:…` = wall stat, `13:…` = BDR91, `18:000001` = the gateway). Every file uses the same mapping.
 
-**Portfolio position:** Stage 2.5 (heating system instrumentation and protocol integration) and #10 (fault diagnosis case study) · Field and Automation levels.
+**Portfolio position:** Field and Automation levels · the zone-control layer of the heating programme, and the portfolio's main fault-diagnosis case study.
 
 ---
 
@@ -76,7 +52,7 @@ flowchart LR
     end
     FD -->|"230 V switched lives<br/>(S-plan junction box)"| B["Ideal Logic+ S30"]
     G["RAMSES-II gateway<br/>ramses_esp"] -.868 MHz.- EVO
-    G -->|"Wi-Fi · MQTT"| MQ["Mosquitto"] --> CC["ramses_cc 0.60.10"] --> HA["Home Assistant"]
+    G -->|"Wi-Fi · MQTT"| MQ["Mosquitto"] --> CC["ramses_cc 0.61.4"] --> HA["Home Assistant"]
     CL["Honeywell cloud<br/>(evohome + evohome_1)"] --> HA
 ```
 
@@ -86,7 +62,7 @@ flowchart LR
 | Boiler | Ideal Logic+ S30 system boiler, S-plan (230 V switched-live control) |
 | Controllers | 2: radiators (12 zones) and underfloor (6 zones) |
 | Field devices | 14 × HR92 TRVs, 16 × T87RF wall stats, HCC80R + HCS80 UFH controller, 2 × CS92 cylinder sensors, 4 × BDR91 relays: **40 RF devices** in all ([inventory](data/device-inventory.csv)) |
-| Hot water | 2 × Centre Store 250 L unvented indirect cylinders, one per controller |
+| Hot water | 2 × Centerstore 250 L unvented indirect cylinders, one per controller |
 | Boiler-demand paths | 4 BDR91 switched lives → 1 boiler switched-live input |
 | HA integrations | Cloud `evohome` + `evohome_1` (Aug 2026); `ramses_cc` via a ramses_esp gateway (Sep 2026) |
 
@@ -119,7 +95,7 @@ The house is split into two independent Evohome systems, each with its own zones
 
 ### 2.3 Hot-water cylinders and where the sensor went
 
-Each Centre Store 250 L cylinder has two front boxes: one at about **¼ height** (immersion element and thermostat pocket) and one at about **⅗ height** (a circular opening onto the cylinder shell, **no pocket** and no electrics). The lower box holds **two pockets**, and the Evohome **CS92 probe went into its top pocket**.
+Each Centerstore 250 L cylinder has two front boxes: one at about **¼ height** (immersion element and thermostat pocket) and one at about **⅗ height** (a circular opening onto the cylinder shell, **no pocket** and no electrics). The lower box holds **two pockets**, and the Evohome **CS92 probe went into its top pocket**.
 
 **Why: stratification.** The coil is at the bottom. Heated water rises, so hot water collects at the **top first** and the hot layer grows **downwards** as the reheat goes on. The region just above the coil is the last to reach temperature.
 
@@ -128,7 +104,7 @@ Each Centre Store 250 L cylinder has two front boxes: one at about **¼ height**
 | **Lower (¼)** ✅ | **Last**, once the hot layer reaches it | The controller stops only when **most of the cylinder** is hot, giving full usable volume | The **top can overshoot** the setpoint while the lower part catches up. Keep the setpoint sensible (about 55-60 °C); the high-limit cut-out is the backstop |
 | Upper (⅗) | **Early**, because the top heats first | Stops with the **lower part still cool**, giving less hot water | n/a |
 
-**Measured, 11 Nov 2026:** after full reheats the cylinder tops (strap-on outlet NTCs, captured during draws) reached **~56-58 °C** with the probes at 59-60 °C, against a 58 °C setpoint: the lower position works as designed. Its costs are small (the probe sits in the coil's warm plume while heating; more, shorter reheats; a 1-2 K overshoot). At 58 °C the cylinders never reach **60 °C throughout**, so the setpoint (60-61 °C) or a weekly pasteurising reheat is being decided ([A3](docs/A3-dhw-cylinders-and-sensor-placement.md#legionella)).
+**Measured, 11 Nov 2026:** after full reheats the cylinder tops (strap-on outlet NTCs, captured during draws) reached **~56-58 °C** with the probes at 59-60 °C, against a 58 °C setpoint: the lower position works as designed. Its costs are small (the probe sits in the coil's warm plume while heating; more, shorter reheats; a 1-2 K overshoot). At 58 °C the cylinders never reached **60 °C throughout**, so both controllers were moved to **60 °C** on 16 Nov ([B12](docs/B12-hub-settings-and-change-log.md)); a weekly pasteurising reheat stays an option ([A3](docs/A3-dhw-cylinders-and-sensor-placement.md#legionella)).
 
 > ✅ **Safety check closed (29 Oct 2026):** on both cylinders the **boiler-control module** (adjustable stat + manual-reset overheat cut-out) is fitted and wired **in series with the zone valve motor**, so a trip closes the valve whatever Evohome does ([A4](docs/A4-junction-box-survey-and-wiring.md#5-cylinder-wiring-panels)).
 >
@@ -152,14 +128,13 @@ All zones have **local override** enabled: a wall-stat change holds until the ne
 
 | Issue | Current understanding | Next step |
 |---|---|---|
-| Tundishes dripped when hot water was used | Failed DHW expansion vessels **replaced 11 Nov** (fixed the original drips). Since 22 Nov the **right** tundish has had six small events, idle and during draws, at pressures the valve held dry before: water hammer and condensation ruled out; working theory a **passing expansion relief valve seat** ([plant monitoring doc 05](https://github.com/the-control-cabinet/heating-plant-monitoring-esphome/blob/main/docs/05-dhw-cylinders-expansion-and-tundish.md)) | Plumber (G3): right expansion relief valve; right inlet strainer / pressure reducing valve (it falls to 0.75 bar under draw); pressure reducing valves settle at ~2.5 bar (marked 3.5), then match the vessels' pre-charge |
+| Tundishes dripped when hot water was used | Failed hot water expansion vessels **replaced 11 Nov** (fixed the original drips). From 22 to 29 Nov the **right** tundish had **8 small events**, idle and during draws, at pressures the valve had held dry: water hammer and condensation ruled out; a **passing expansion relief valve seat** ([plant monitoring doc 05](https://github.com/the-control-cabinet/heating-plant-monitoring-esphome/blob/main/docs/05-dhw-cylinders-expansion-and-tundish.md)) | Plumber (G3): right expansion relief valve; right inlet strainer / pressure reducing valve; pressure reducing valves settle at ~2.5 bar (marked 3.5) while the vessels are pre-charged to 3.5 |
 | Lounge UFH: one loop cold | ✅ Labels swapped (fixed 12-14 Nov by rebinding); the remaining door-end loop: **actuator failed internally** (19 Nov) ([B9](docs/B9-ufh-and-radiator-behaviour.md#addendum-19-nov-2026-the-lounge-door-end-loop-a-failed-actuator)) | ✅ Replacement fitted 21 Nov, open and close proven |
-| Slow loss of heating-system pressure | Not the boiler's expansion vessel (recharged, and its diaphragm isn't leaking) | Trend the new boiler pressure gauge; isolate circuits one at a time |
-| Missing pipe lagging | Avoidable primary and DHW losses | Complete it |
-| **No automatic bypass** | The Ideal Logic+ System S30 manual requires an ABV with TRVs on all radiators or two-port valves; there are HR92s everywhere, five two-port valves, and no ABV found ([A6](docs/A6-pump-overrun-and-bypass.md)). An ABV adds flow, not load: required, but not expected to end short cycling alone | Plumber to fit an ABV; open-load trials running (Landing radiator, Lounge loop) |
+| Slow loss of heating-system pressure | ~0.05-0.07 bar/day (~0.15-0.3 L/day) from a temperature-corrected nightly tracker; follows heating hours. Ruled out: the boiler's vessel diaphragm, the boiler pressure relief valve (45 h dry tissue), MagnaClean, cylinder coils, filling loop. Fault history F1, FU, F1 | Underfloor isolation test (result 2 Dec), then the Hall loop or radiator groups; repair by the plumber ([plant monitoring doc 04](https://github.com/the-control-cabinet/heating-plant-monitoring-esphome/blob/main/docs/04-pressure-and-leak-diagnosis.md)) |
+| Missing pipe lagging | Avoidable primary and hot water losses | Part 1 done 29 Nov (control room flow pipe); part 2 after the leak test ([plant monitoring doc 21](https://github.com/the-control-cabinet/heating-plant-monitoring-esphome/blob/main/docs/21-eaves-pipe-insulation-plan.md)) |
+| **No automatic bypass** | The Ideal Logic+ System S30 manual requires an ABV with TRVs on all radiators or two-port valves; there are HR92s everywhere, five two-port valves, and no ABV found ([A6](docs/A6-pump-overrun-and-bypass.md)). An ABV adds flow, not load: required, but not expected to end short cycling alone | Plumber to fit an ABV; meanwhile the Master En-suite towel rail is left open as a flow path (an open UFH loop was tested and ruled out as a cure) |
 | TF/MF valves latched in manual override | May not be fully open, restricting the radiator circuits | Check the position; re-power the heads on a permanent live if needed |
 | **Boiler earth** | The boiler's supply flex has no earth core | Prove the earth path (continuity to the earth bar); Gas Safe to fit a flex with a CPC |
-| Slow pressure leak | 0.05-0.07 bar/day measured at like water temperature (topped up 22 Nov); fault history F1, FU, F1 | Gas Safe: relief valve, expansion vessel, leak search, inhibitor |
 | Wiring identification | Blues used as switched lives, greys and a black used as neutrals; two floating Danfoss cores; hot-water BDR91s on stiff cable, loose | Tidy-up planned: sleeving, caps, labels, flex in trunking ([A4](docs/A4-junction-box-survey-and-wiring.md#7-planned-tidy-up-box-still-isolated)) |
 
 ---
@@ -260,10 +235,13 @@ awk '$5=="18:000001"{print $3,$8}' /config/ramses_rf_logs/packet_log* | sort | u
 
 Tx was then enabled deliberately (`disable_sending: false`, raw `send_packet` service still off). **Control test passed:** a temporary 13 °C on the Hall zone from HA, then cancelled. The first awk command is re-run after any change; empty output, or only deliberate writes, is a pass.
 
-### 3.7 Open issue: gateway connectivity
+### 3.7 Gateway connectivity (closed)
 
-| Observation | Meaning |
-|---|---|
+The gateway kept going "offline" while it still answered ping and its serial console. It looked like power or Wi-Fi at first (stable on a PC's USB port, unreliable on a wall adapter), but the per-device Wi-Fi data later showed the link held at −62 to −64 dBm through every stall. Serial logging and backtraces decoded against the firmware's symbols traced it to a **stuck transmit**: a local build with the upstream PR #44 change ran two nights with no stalls ([B6](docs/B6-gateway-reliability.md); reported as IndaloTech/ramses_esp #50).
+
+Reception was a separate problem: from the dining room the gateway missed much of the far end's traffic. It was **moved to the landing** (12 Nov), and an **868 MHz antenna** (29 Nov) lifted 15 of 20 devices ([B11](docs/B11-rf-health-and-hub-checks.md)). Packets per hour (`cut -c1-13 | sort | uniq -c` on the logs) remain the quick check for gaps.
+
+---|---|
 | While "offline" it **still answered ping** and its serial console | Wi-Fi up; points at the MQTT session not being restored |
 | Eight other ESP32s on the same network stayed connected | Not a general network problem |
 | **Stable on a PC or laptop USB port** (16 h+ and 12.5 h+ runs with the laptop awake) | Earlier gaps were the laptop sleeping |
@@ -384,7 +362,7 @@ I --- 01:000002 --:------ 01:000002 2309 018 00 01F4 01 04B0 02 04B0 03 04B0 04 
 | Gateway transmissions | Only reads and deliberate temporary setpoints; nothing system-wide |
 | Control from HA | Hall zone temporary 13 °C set and cancelled: passed |
 | 5 °C fault | Fixed on both controllers; no recurrence on the released MQTT mode |
-| Gateway connectivity | Stable on a PC's USB port; unreliable on a wall adapter (open) |
+| Gateway connectivity | ✅ Stall decoded and fixed in a local build (upstream fix pending); moved to the landing; antenna fitted ([B6](docs/B6-gateway-reliability.md), [B11](docs/B11-rf-health-and-hub-checks.md)) |
 | HA notifications | Live (plant monitoring alerts package): zones below 5.5 °C, zones not warming, batteries, hot water; plus the gateway alerts |
 | Hot water probe position | Assessed with real top temperatures: adequate (11 Nov) |
 
@@ -394,23 +372,25 @@ I --- 01:000002 --:------ 01:000002 2309 018 00 01F4 01 04B0 02 04B0 03 04B0 04 
 
 ### Safety (first)
 - [x] ✅ **Both cylinders' high-limit cut-outs verified** fitted, sensing and wired in series with the zone valves (29 Oct 2026).
-- [ ] ⚠️ **Automatic bypass:** read the boiler fault history (L1), search the pipework, check the Benchmark sheet; Gas Safe engineer to fit an ABV or an open radiator ([A6](docs/A6-pump-overrun-and-bypass.md)).
+- [ ] ⚠️ **Automatic bypass:** fault history read (F1, FU, F1), none found on the pipework; plumber to fit an ABV ([A6](docs/A6-pump-overrun-and-bypass.md)).
+- [ ] ⚠️ **Boiler supply flex has no earth core:** Gas Safe engineer to fit a flex with a CPC and prove the earth path.
 - [ ] On every re-energisation: **TS715Si on permanent ON** (it gates hot water), BDR91s reporting, heating and hot water both run.
 
 ### Junction box tidy-up (box isolated)
-- [ ] Re-run the hot-water BDR91s in 3095Y 5-core flex via 25×16 trunking onto surface pattresses.
-- [ ] Wago 221 on the four opto-tapped joints; cap the Danfoss black and grey; sleeve misused colours; label every cable, strip position and the lid.
-- [ ] Wire the opto board in its own enclosure (plant monitoring repo).
+- [ ] Re-run the hot-water BDR91s in 3095Y 5-core flex via 25×16 trunking onto surface pattresses (Stage 1b, next boiler-circuit isolation).
+- [x] Wago 221 on every joint with core markers (Stage 1a, 17 Nov). Remaining: cap the Danfoss black and grey, sleeve misused colours, label the lid (Stage 1b).
+- [x] Opto board wired in its own enclosure and commissioned (17 Nov, plant monitoring repo).
 - [x] Heat-transfer paste on both CS92s (11 Nov).
 
 ### Heating and hot water behaviour
 - [x] **Lounge loop test**: labels swapped (fixed by rebinding); door-end actuator failed internally (19 Nov) ([B9](docs/B9-ufh-and-radiator-behaviour.md#addendum-19-nov-2026-the-lounge-door-end-loop-a-failed-actuator)).
 - [x] Replacement Lounge actuator fitted and proven (21 Nov).
-- [ ] **Legionella:** 60-61 °C setpoint, or a weekly HA/RAMSES pasteurising reheat with a failsafe; then implement.
+- [x] **Legionella:** both controllers at 60 °C (16 Nov); a weekly pasteurising reheat with a failsafe stays an option.
 - [ ] **Left/right mapping checks:** which hub, BDR91 and CS92 serves which cylinder; fix the names.
 - [x] Which relay fires the boiler: upstairs radiator BDR91 = boiler relay, downstairs UFH BDR91 = heating zone valve (26 Nov, [B12](docs/B12-hub-settings-and-change-log.md#relay-roles-and-the-binding-plan-26-nov-2026)).
 - [ ] **Phase 2** (after the bypass and the radiator valve heads): rebind the upstairs radiator BDR91 as a heating zone valve. **Phase 3:** HA/OpenTherm fires the boiler with its own minimum on time.
-- [ ] Pump 100 % trial (from 25 Nov), then the flow temperature test; towel rail open-load trial; Dining weekday morning 19.0 → 19.5 °C decision.
+- [x] Pump minimum speed P1 (100 %) and flow 65 °C: both kept (27-29 Nov, plant monitoring doc 16). Towel rail open as the interim flow path.
+- [ ] Dining weekday morning 19.0 → 19.5 °C decision.
 - [ ] One-zone setback test.
 
 ### Gateway
@@ -423,8 +403,8 @@ I --- 01:000002 --:------ 01:000002 2309 018 00 01F4 01 04B0 02 04B0 03 04B0 04 
 | ✅ Both DHW **expansion vessels** replaced 11 Nov (24 L, 3.5 bar; relief valves kept) | Original drips fixed; since 22 Nov the right expansion relief valve seat passes (plumber) · pressure reducing valves settle ~2.5 bar: strainers/cartridges next |
 | ✅ **Pressure gauges on both cylinder cold inlets** (between pressure reducing valve and vessel) | Live; reheat peak 3.8 bar |
 | ✅ **Tundish drip sensors** | Live and water-tested |
-| **Complete the missing lagging** | Cut avoidable losses |
-| **Trace the slow system pressure loss** with the new boiler gauge | 0.05-0.07 bar/day; boiler's expansion vessel ruled out; tissue round, then isolate circuits one at a time |
+| **Complete the missing lagging** (part 1 done 29 Nov) | Cut avoidable losses |
+| **Trace the slow system pressure loss** | ~0.05-0.07 bar/day from a temperature-corrected nightly tracker; relief valve, MagnaClean, coils and filling loop ruled out; underfloor isolation test result 2 Dec ([plant monitoring doc 04](https://github.com/the-control-cabinet/heating-plant-monitoring-esphome/blob/main/docs/04-pressure-and-leak-diagnosis.md)) |
 
 ### Plant room: monitoring (soon)
 | Item | Purpose |
@@ -432,7 +412,7 @@ I --- 01:000002 --:------ 01:000002 2309 018 00 01F4 01 04B0 02 04B0 03 04B0 04 
 | ✅ **CT clamp on the boiler switched live / supply** (live, 2 turns) | Boiler states (standby, pump, firing, DHW) into HA |
 | ✅ **Opto boards on all four BDR91 switched lives** and the boiler's (commissioned 17 Nov) | Exactly which controller and function is calling, which is also an input to the OpenTherm logic |
 | ✅ **Strap-on NTCs on both DHW cylinder hot outlets** | Real top-of-cylinder temperature vs the CS92; quantify the top overshoot; weekly 60 °C check |
-| Flow/return temperatures, pressures, leak plates | Full boiler and primary picture |
+| ✅ Flow/return temperatures, pressures, leak plates | Full boiler and primary picture |
 
 The monitoring build is documented in its own repository: [heating-plant-monitoring-esphome](https://github.com/the-control-cabinet/heating-plant-monitoring-esphome).
 
