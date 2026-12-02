@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.15.1] - 2026-12-02 (batch 23)
+- Masking note: masked for readability only (RAMSES-II has no authentication; proximity-only risk accepted).
+- **Leak verdict** in the known plant issues and roadmap: the underfloor isolation test (30 Nov-2 Dec) puts the leak on the underfloor side; Hall loop test next.
+- **B11 §8a:** judge a link by its median, not its worst packet (a −104 dBm warning for the strongest device in the house) with the per-device packet-log command.
+
 ## [1.15.0] - 2026-12-01 (batch 22)
 - **README restructured:** headline results and where it stands up front; the dated story moved to the new [docs/J1 project journal](docs/J1-project-journal.md).
 - **Corrections:** known plant issues (8 tundish events, one merged leak row with what has been ruled out, lagging part 1, bypass interim); the gateway connectivity section closed (stall decoded, moved to the landing, antenna); results and roadmap ticked (Stage 1a, opto board, pump P1 and flow 65 °C, legionella at 60 °C, fault history read); ramses_cc 0.61.4 in the diagram; gateway issue #50 vs PR #44; boiler supply flex earth added to the safety roadmap.

@@ -1,0 +1,2 @@
+# Language bar: count the Home Assistant YAML; the gateway firmware patch and helper scripts stay counted as they are
+*.yaml linguist-detectable=true

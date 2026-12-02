@@ -90,5 +90,21 @@ The gateway stick hears some devices at −80 dBm (enough, with little margin). 
 
 **Lessons:** buy antennas by band (868 MHz), not by size; judge on many devices and a full night, not one reading.
 
+## 8a. Judge a link by its median, not its worst packet (1 Dec 2026)
+
+ramses_cc raised "1 weak signal device: 34:000005 RSSI −104 dBm (very weak)" for the Bedroom 3 wall stat, which sits on the other side of the same wall as the gateway. The per-device spread from the packet log showed it is the **strongest device in the house** (median −38 dBm, best −36). Every device has an occasional −104 to −111 packet (a corrupted or colliding packet), and the notice is raised from a single one. House-wide medians were −38 to −74 dBm, all healthy after the antenna change. **Rule: judge a link by its median over a day; ignore a single worst packet.**
+
+Per-device count, median, best and worst from the packet log (Home Assistant SSH add-on; busybox tools; adjust the path to your packet log):
+
+```bash
+sed -nE 's/^[^ ]+ ([0-9]{3}) +(RQ|RP|I|W) --- ([0-9]{2}:[0-9]{6}) .*/\3 \1/p' /config/packet_log.log \
+ | sort -k1,1 -k2,2n \
+ | awk 'function out(){printf "%s packets=%d median=-%d best=-%d worst=-%d\n",p,n,x[int((n+1)/2)],x[1],x[n]}
+        $1!=p{if(p!="")out(); p=$1; n=0} {x[++n]=$2+0} END{if(p!="")out()}' \
+ | sort -t= -k3,3n
+```
+
+The first three-digit field on each line is the RSSI without its minus sign; the device is the first address after `---` (the sender).
+
 ## 9. Controller batteries (28 Nov 2026)
 Both controllers re-celled with **AA NiMH 2000-2400 mAh**, the only cells the manual allows (the dock charger is sized for them). The downstairs controller's old cells were **over 2500 mAh**, outside the specification, which explains why it never seemed to charge fully on its dock. Wall stats and HR92s stay on lithium or alkaline (not NiMH). No battery-low flags anywhere (27 Nov check).
