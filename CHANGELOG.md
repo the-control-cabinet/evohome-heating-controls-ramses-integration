@@ -1,5 +1,8 @@
 # Changelog
 
+## [1.15.2] - 2026-12-03 (batch 24)
+- **B4:** HA 2026.12 broke core Evohome because the `evohome_1` copy pinned evohome-async 3.1.0 against core's 3.4.0 (the pre-update version check was skipped). Error, quick fix (pin to 3.4.0 after comparing both libraries' APIs), the rebuild still to do, and the lesson. Ramses Extras note updated (debugger to be used).
+
 ## [1.15.1] - 2026-12-02 (batch 23)
 - Masking note: masked for readability only (RAMSES-II has no authentication; proximity-only risk accepted).
 - **Leak verdict** in the known plant issues and roadmap: the underfloor isolation test (30 Nov-2 Dec) puts the leak on the underfloor side; Hall loop test next.

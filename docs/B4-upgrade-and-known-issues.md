@@ -43,6 +43,21 @@ The second controller runs through a copy of core Evohome under the domain `evoh
 
 Result: both hubs fine on 2026.11.2; the old copy kept for a week, then deleted. **Standing rule:** check the evohome-async version before every HA update.
 
+## Home Assistant 2026.12: the rule skipped, and what happened (3 Dec 2026)
+
+The standing rule above was **not** applied before the 2026.12.0 update. 2026.12 moved core Evohome to **evohome-async 3.4.0**, while the `evohome_1` copy still pinned **3.1.0**. At startup the custom component's requirement reinstalled 3.1.0 over 3.4.0, and **core Evohome failed to import**:
+
+```text
+AttributeError: module 'evohomeasync2' has no attribute 'ApiCallErrorReason'
+Setup failed for 'evohome': Unable to import component
+```
+
+The second controller (`evohome_1`) kept working; the first hub's cloud entities went unavailable. The RAMSES-II side (`ramses_cc`) was unaffected throughout.
+
+**Quick fix used:** both library wheels were downloaded and compared. Everything `evohome_1` imports from 3.1.0 still exists in 3.4.0 (constants, typedefs, public names and every exception class, the renamed ones served as deprecated aliases); only an unused login hint (`HINT_BAD_CREDS`) was dropped. So the copy's manifest pin was changed to `evohome-async==3.4.0` (backup kept) and HA restarted: both hubs back, no Evohome errors.
+
+**Still to do:** rebuild the copy from the 2026.12 core files with the procedure above, so its code matches the library it now runs on. **Lesson:** the version check takes a minute; skipping it cost an hour and a half-working heating integration.
+
 ## Known issues to work around
 
 | Issue | Effect | Workaround |
@@ -56,4 +71,4 @@ Result: both hubs fine on 2026.11.2; the old copy kept for a week, then deleted.
 ## Rejected tools
 
 - **evohome-async CLI** (schedule export): hit Honeywell's HTTP 429 rate limit, so it was abandoned.
-- **Ramses Extras:** mostly HVAC (ventilation) features; only its debugger/log explorer would be relevant. Not installed.
+- **Ramses Extras:** mostly HVAC (ventilation) features. Its **Ramses Debugger** (traffic analyser, packet-log explorer, HA-log cross-filter) is the relevant part; installed, to be set up with only that feature enabled (3 Dec 2026).
