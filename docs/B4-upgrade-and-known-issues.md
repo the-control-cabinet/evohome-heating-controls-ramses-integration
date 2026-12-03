@@ -38,7 +38,7 @@ The second controller runs through a copy of core Evohome under the domain `evoh
 
 **Procedure used:**
 1. Before the update, check the new release's `homeassistant/components/evohome/manifest.json` for the evohome-async version.
-2. If it changed: download that release's Evohome files, change only `DOMAIN: Final = "evohome"` → `"evohome_1"` in `const.py`, write a custom-component manifest (domain `evohome_1`, its own version, the new requirement), keep the old copy as a backup, then update HA straight away (the new code needs the new core). Script: [`config/rebuild_evohome_1.sh`](../config/rebuild_evohome_1.sh).
+2. If it changed: download that release's Evohome files, change only `DOMAIN: Final = "evohome"` → `"evohome_1"` in `const.py`, write a custom-component manifest (domain `evohome_1`, its own version, the new requirement), keep the old copy as a backup, then update HA straight away (the new code needs the new core). Script: [`config/rebuild_evohome_1.sh`](../config/rebuild_evohome_1.sh) (kept current: change the release tag and the evohome-async version for each HA release that moves it).
 3. After the update: both hubs' entities present, schedules and setpoints reading, no Evohome errors in the log.
 
 Result: both hubs fine on 2026.11.2; the old copy kept for a week, then deleted. **Standing rule:** check the evohome-async version before every HA update.
@@ -56,7 +56,7 @@ The second controller (`evohome_1`) kept working; the first hub's cloud entities
 
 **Quick fix used:** both library wheels were downloaded and compared. Everything `evohome_1` imports from 3.1.0 still exists in 3.4.0 (constants, typedefs, public names and every exception class, the renamed ones served as deprecated aliases); only an unused login hint (`HINT_BAD_CREDS`) was dropped. So the copy's manifest pin was changed to `evohome-async==3.4.0` (backup kept) and HA restarted: both hubs back, no Evohome errors.
 
-**Still to do:** rebuild the copy from the 2026.12 core files with the procedure above, so its code matches the library it now runs on. **Lesson:** the version check takes a minute; skipping it cost an hour and a half-working heating integration.
+**Rebuilt the same day (13:15):** the copy was rebuilt from the 2026.12.0 core files with the procedure above ([`config/rebuild_evohome_1.sh`](../config/rebuild_evohome_1.sh), now for 2026.12.0: manifest version 0.0.3, `evohome-async==3.4.0`), then HA restarted: both hubs live, no Evohome errors. The previous copy and the pin backup were deleted once it was confirmed. **Lesson:** the version check takes a minute; skipping it cost an hour and a half-working heating integration.
 
 ## Known issues to work around
 
