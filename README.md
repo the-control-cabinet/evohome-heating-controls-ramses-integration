@@ -390,7 +390,9 @@ I --- 01:000002 --:------ 01:000002 2309 018 00 01F4 01 04B0 02 04B0 03 04B0 04 
 - [x] Which relay fires the boiler: upstairs radiator BDR91 = boiler relay, downstairs UFH BDR91 = heating zone valve (26 Nov, [B12](docs/B12-hub-settings-and-change-log.md#relay-roles-and-the-binding-plan-26-nov-2026)).
 - [ ] **Phase 2** (after the bypass and the radiator valve heads): rebind the upstairs radiator BDR91 as a heating zone valve. **Phase 3:** HA/OpenTherm fires the boiler with its own minimum on time.
 - [x] Pump minimum speed P1 (100 %) and flow 65 °C: both kept (27-29 Nov, plant monitoring doc 16). Towel rail open as the interim flow path.
-- [ ] Dining weekday morning 19.0 → 19.5 °C decision.
+- [x] Dining weekday morning 19.5 °C (in force since 26 Nov; confirmed 5 Dec).
+- [x] **Why the HCC80R and the hub drift apart** (5 Dec): central control moderates the HCC80R's demand on the hub's own cycle; measured mismatch and hub run-on as the Phase 3 baseline ([B9](docs/B9-ufh-and-radiator-behaviour.md#addendum-5-6-dec-2026-why-the-hcc80r-and-the-hub-drift-apart)).
+- [ ] **Manifold differential bypass** (plumber, with the automatic bypass) ([A6](docs/A6-pump-overrun-and-bypass.md#addendum-5-dec-2026-two-bypasses-two-jobs)).
 - [ ] One-zone setback test.
 
 ### Gateway

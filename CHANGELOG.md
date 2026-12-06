@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.16.0] - 2026-12-06 (batch 29)
+- **B9:** why the HCC80R and the downstairs hub drift apart: measured pump/relay mismatch (2.1 h overlap of 4.4 h), live readings, 1 h 45 min of hub run-on with every zone at 0 %, and the manuals and protocol behind it (central control moderates the UFH controller's demand; the synchronous/asynchronous setting doesn't apply here). Lessons 8-9.
+- **A6:** two bypasses, two jobs; the manifold differential bypass is missing.
+- **B12:** change log 3-6 Dec (Hall override for the leak test, weekend hot water windows to 11:30 on both hubs, Hall on/off blocks, Dining 19.5 °C confirmed).
+- **D1 and README roadmap:** Phase 3 baseline; Dining item closed; manifold bypass added.
+
 ## [1.15.3] - 2026-12-03 (batch 25)
 - `config/rebuild_evohome_1.sh` updated for HA 2026.12.0 (evohome-async 3.4.0, manifest 0.0.3); B4: the `evohome_1` copy rebuilt from 2026.12.0 and verified, backups removed.
 

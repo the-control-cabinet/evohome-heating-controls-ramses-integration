@@ -136,3 +136,12 @@ Decided: the downstairs UFH relay is **not** trialled as the boiler relay (it wo
 | 1 Dec ~13:40 | Both hot water sensor transmitters (07:000001 left, 07:000002 right) moved onto pattress boxes with trunking; probe leads extended | Tidy. Both reported straight after; the right one briefly logged a sensor fault (13:17-13:33) while disconnected |
 
 No hub settings were changed.
+
+## Change log 3-6 Dec 2026
+| When | Change | Why / result |
+|---|---|---|
+| 3 Dec 09:22 → 6 Dec 10:18 | Hall (UFH) held at a permanent 12 °C override | Leak test: actuator closed, loop still at system pressure; verdict "part" ([plant doc 04](https://github.com/the-control-cabinet/heating-plant-monitoring-esphome/blob/main/docs/04-pressure-and-leak-diagnosis.md#addendum-5-6-dec-2026-hall-test-verdict-part-what-an-override-really-tests-and-the-next-design)) |
+| 5 Dec (downstairs hub), 6 Dec (upstairs hub) | Sat/Sun hot water morning window extended to 11:30 on both cylinders | Showers later at weekends: the 10:30 cut left a cylinder at ~40-47 °C until the evening |
+| 6 Dec → 10 Dec | Hall on/off blocks: normal Sun 6-Mon 7, 12 °C Tue 8-Wed 9 | Same-week comparison of the Hall's share of the leak |
+| Confirmed 5 Dec | Dining weekday morning setpoint 19.5 °C (in force since 26 Nov) | Nothing waiting |
+

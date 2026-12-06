@@ -153,3 +153,23 @@ After each power-off the zone LEDs **flash red for several minutes** (no RF cont
 ### Lessons
 6. **Read a zone's setpoint changes as the controller's, not the schedule's.** Optimum stop moves the drop earlier by a different amount each day; check before editing a schedule.
 7. **Prove a relay's role from its own timing.** "Comes on the same second as the hot water relay and goes off 5 min before it" identified the boiler relay without opening anything.
+
+## Addendum (5-6 Dec 2026): why the HCC80R and the hub drift apart
+
+**What was seen (plant monitoring, understairs board).** The UFH pump runs from the **HCC80R's** pump output; the UFH zone valve and the boiler call come from the **downstairs hub's** UFH BDR91. On 5 Dec:
+- Pump on with the UFH relay off (cold circulation): **3.4 h**. Relay on with the pump off: **2.3 h**. Both on: only **2.1 h** of 4.4 h of relay time.
+- Live at 19:43, pump on, relay off, flow 22.6 / return 22.5 °C (no heat); at 19:45 the reverse, relay on, pump off, manifold flow rising 22.6 → 33.4 °C with no flow (hot primary passing under the pump).
+- **Hub run-on:** every UFH zone demand was 0 from 22:19, yet the hub held the UFH BDR91's relay demand at 19 % and cycled it ~4 min every 20 min until 00:09; its UFH valve demand only updated to 0 at 23:51. About 1 h 45 min of boiler calls with no room asking.
+- At 19:54 the demand chain read: HCC80R demand to boiler **55 %**, hub demand 55 %, UFH valve demand (F9) **19 %**.
+
+**Why (manuals and protocol).**
+- Standalone, the HCC80R switches its boiler relay (its own 42 V contact, or a BDR91 bound to it) "depending on the valve setting", in step with its pump, which starts "with a time delay" once a zone is active and stops "as soon as all the valves are closed" (HCE80/HCC80 installation guide).
+- With a central controller the BDR91 talks to the central device, and "the evotouch controller calculates the heat demand and communicates it to the boiler relay" (evohome application manual). The protocol notes the controller "could ignore or moderate" the UFH controller's 3150 demand before it becomes an 0008 relay command; the HCC80R also broadcasts its own relay demand (FA domain), which Home Assistant already decodes.
+- The HCC80R's synchronous/asynchronous setting is the operating mode of a BDR91 bound to the HCC80R; no manual explains it, and it doesn't apply while the UFH BDR91 belongs to the hub.
+- Honeywell's diagrams assume a bypass or low-loss header absorbs the gaps; this system has neither on the boiler side nor at the manifold.
+
+**Conclusion:** architectural, not a fault and not a setting. Fixes: both bypasses absorb it (plumber); **Phase 3** removes it (Home Assistant drives the UFH relay from the HCC80R's own demand, which is the cleaner input). Rebinding the UFH BDR91 to the HCC80R is undocumented under Evohome and wasn't pursued (and on 28 Nov the BDR91 was deliberately kept as a zone valve).
+
+### Lessons
+8. **Two controllers sharing demand figures but not timing will drift.** Either the hydraulics absorb it or one controller decides.
+9. **Measure what the pump actually does**, not what the relay says: a supply-current clamp on the UFH controller showed the mismatch in a day.

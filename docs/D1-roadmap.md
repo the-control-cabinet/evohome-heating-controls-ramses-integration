@@ -113,6 +113,7 @@ The OpenTherm/HA control should **not** inherit Evohome's demand curve for the s
 ## Update (26 Nov 2026)
 - [x] ~~Which relay is the boiler relay?~~ Proven: upstairs radiator BDR91 (13:000002) = boiler relay; downstairs UFH BDR91 (13:000004) = heating zone valve ([B12](B12-hub-settings-and-change-log.md#relay-roles-and-the-binding-plan-26-nov-2026)).
 - [ ] **Phase 2** (after the automatic bypass and the TF/MF radiator valve heads are re-powered): rebind 13:000002 on the upstairs controller as a heating zone valve; re-check the plant monitoring's radiator signal (it reads "radiators or left cylinder" until then).
+- [ ] **Phase 3 baseline (5 Dec):** relay on 4.4 h but the UFH pump ran in only 2.1 h of it; 3.4 h of cold circulation; 1 h 45 min of hub run-on with every zone at 0 % ([B9](B9-ufh-and-radiator-behaviour.md#addendum-5-6-dec-2026-why-the-hcc80r-and-the-hub-drift-apart)). Input: the HCC80R's own relay demand.
 - [ ] **Phase 3** (HA / OpenTherm): HA fires the boiler with its own minimum on time, and decides the UFH relay from zone demand (above); the controllers' cycle rate and minimum on time stop mattering.
 - [ ] Decide: Dining weekday morning 19.0 → 19.5 °C (recommended; [B9](B9-ufh-and-radiator-behaviour.md#addendum-23-26-nov-2026-the-dining-morning-plateau-the-play-room-and-48-second-ufh-pulses)).
 - [ ] Pump 100 % trial (from 25 Nov), then the flow temperature test (the boiler's CH knob also sets the cylinder reheat flow: cylinders must still reach 60 °C).

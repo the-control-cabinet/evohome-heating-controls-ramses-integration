@@ -89,3 +89,10 @@ The fix above was written as "the bypass". The data since then splits the proble
 - **The TPI floor:** each controller's relay windows (3 an hour, 5 min minimum on) are boiler starts by design; no bypass changes them.
 
 So the automatic bypass stays **required** (for the zone valve heads and the overrun) and **helps** the worst burns, but it is not expected to end short cycling on its own. Two open-load trials started on 19 Nov (Lounge UFH loop, Landing radiator), with the method and first results in [plant doc 18](https://github.com/the-control-cabinet/heating-plant-monitoring-esphome/blob/main/docs/18-bypass-trials-open-loads.md). The service questions now include the boiler's **anti-cycle time**.
+
+## Addendum (5 Dec 2026): two bypasses, two jobs
+
+- **The automatic bypass (boiler side)** keeps water moving through the boiler when the zone valves and TRVs close: radiator-side short cycling (already eased by the open towel rail and pump speed P1) and boiler protection, and it allows Phase 2.
+- **It can't help the underfloor manifold.** The UFH pump circulates its own circuit; the boiler-side bypass is upstream of the mixing fitting, so none of its flow reaches the loops.
+- **A manifold differential bypass is missing** (photos): with a fixed-speed pump, a thermostatic mixer and nine actuated loops, single-zone calls leave the mixer starved of flow and the manifold sits at 59-63 °C. It goes on the plumber's list with the automatic bypass. Neither fixes UFH-only cycling or the hub's run-on; that is Phase 3 ([B9](B9-ufh-and-radiator-behaviour.md#addendum-5-6-dec-2026-why-the-hcc80r-and-the-hub-drift-apart)).
+
