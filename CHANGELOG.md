@@ -1,5 +1,8 @@
 # Changelog
 
+## [1.18.1] - 2026-12-09 (batch 34, repo review)
+- Review fixes: README leak figures updated (~0.02-0.07 bar/day, 1.2 bar basis, underfloor side, Hall share not heat-driven).
+
 ## [1.18.0] - 2026-12-09 (batch 32, includes batch 31)
 - **B9:** optimum start makes Dining's single-zone mornings (alone 54-153 min from ~04:35); lesson 12.
 - **B12:** 8-9 Dec change log (Hall block 2; RAMSES packet log OFF via the options-flow API; Dining decision pending). Tool `ramses_packet_log_off.py`.
