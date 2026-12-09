@@ -145,3 +145,17 @@ No hub settings were changed.
 | 6 Dec → 10 Dec | Hall on/off blocks: normal Sun 6-Mon 7, 12 °C Tue 8-Wed 9 | Same-week comparison of the Hall's share of the leak |
 | Confirmed 5 Dec | Dining weekday morning setpoint 19.5 °C (in force since 26 Nov) | Nothing waiting |
 
+
+## Change log 7 Dec 2026
+| When | Change | Why / result |
+|---|---|---|
+| 7 Dec 09:24-17:30 | Hall temporary override 22 °C (then back to schedule) | Leak dose within block 1 (more Hall heating hours). Result: 4.8 h of real heating; manifold 58-66 °C (single-zone low flow); Hall stalled at 21.2 °C with demand ~70 % but ~15 % heating ([B9](B9-ufh-and-radiator-behaviour.md#addendum-7-dec-2026-a-one-zone-day-the-hubs-under-delivery-and-why-evohome-struggles-with-underfloor-heating-here)) |
+| Held | No hub setting changes during the leak blocks (to 10 Dec) | Any change to underfloor hours would confound the blocks; cycle rate (3/h) and minimum on time (5 min) are already at their limits |
+| Queued after 10 Dec | Underfloor setpoints +0.5 °C, or earlier underfloor schedule starts | Offsets the hub's under-delivery near setpoint until Phase 3; one change at a time |
+
+## Change log 8-9 Dec 2026
+| When | Change | Why / result |
+|---|---|---|
+| 8 Dec ~09:15 | Hall permanent override 12 °C (leak block 2, to Thu 10 Dec) | Hall last called 07:35 that morning; held ~19.5 °C all day on gains from neighbouring rooms |
+| 9 Dec ~10:35 | **RAMSES packet log OFF** (ramses_cc options → packet_log, path cleared; [`tools/ramses_packet_log_off.py`](../tools/ramses_packet_log_off.py) via HA's options-flow API) | Diagnostic no longer needed (~2.2 MB/day, 7-day retention); log stopped growing within 150 s, integration reloaded cleanly. Re-enable: same step, path `/config/ramses_rf_logs/` |
+| Decision pending | Dining / Play room / single-zone mornings | Optimum start brings Dining on alone at ~04:35 for 54-153 min daily (manifold overshoot, short burns) and it is still 0.4-0.8 K short at 08:00; Play room 19 °C (for the stairs draught) not measurable. Options in [D1](D1-roadmap.md) |

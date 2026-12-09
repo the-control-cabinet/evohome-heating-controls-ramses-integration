@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.18.0] - 2026-12-09 (batch 32, includes batch 31)
+- **B9:** optimum start makes Dining's single-zone mornings (alone 54-153 min from ~04:35); lesson 12.
+- **B12:** 8-9 Dec change log (Hall block 2; RAMSES packet log OFF via the options-flow API; Dining decision pending). Tool `ramses_packet_log_off.py`.
+- **D1 and README:** Dining / Play room decision item.
+
+## [1.17.0] - 2026-12-07 (batch 31)
+- **B9:** a one-zone day (Hall boost): real heating vs demand, the Hall stalled 0.8 K short at ~70 % demand / ~15 % heating; minimum on time vs demand scaling; why Evohome struggles with underfloor heating here (radiator-first TPI, cautious moderation, assumes decoupled modulating plumbing, coarse timing, genuine limits); what closes the gap; lessons 10-11.
+- **B12:** change log 7 Dec (Hall dose; no setting changes during the blocks; interim options queued).
+- **D1 and README:** interim underfloor setpoint/schedule item; Phase 3 minimum on time tuning.
+
 ## [1.16.0] - 2026-12-06 (batch 29)
 - **B9:** why the HCC80R and the downstairs hub drift apart: measured pump/relay mismatch (2.1 h overlap of 4.4 h), live readings, 1 h 45 min of hub run-on with every zone at 0 %, and the manuals and protocol behind it (central control moderates the UFH controller's demand; the synchronous/asynchronous setting doesn't apply here). Lessons 8-9.
 - **A6:** two bypasses, two jobs; the manifold differential bypass is missing.

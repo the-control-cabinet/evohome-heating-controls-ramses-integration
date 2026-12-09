@@ -173,3 +173,40 @@ After each power-off the zone LEDs **flash red for several minutes** (no RF cont
 ### Lessons
 8. **Two controllers sharing demand figures but not timing will drift.** Either the hydraulics absorb it or one controller decides.
 9. **Measure what the pump actually does**, not what the relay says: a supply-current clamp on the UFH controller showed the mismatch in a day.
+
+## Addendum (7 Dec 2026): a one-zone day, the hub's under-delivery, and why Evohome struggles with underfloor heating here
+
+**The test.** For the leak dose the Hall (the only underfloor zone calling on a weekday daytime) was held at 22 °C from 09:24 to 17:30. Minute by minute ([plant `tools/hallcurve.py`](https://github.com/the-control-cabinet/heating-plant-monitoring-esphome/blob/main/tools/hallcurve.py), [`tools/mon7.py`](https://github.com/the-control-cabinet/heating-plant-monitoring-esphome/blob/main/tools/mon7.py)):
+- First 30 min: only 2 min of real heating (actuator opening, pump delay, the hub catching up).
+- 10:00-12:30: heating flat out (relay + pump + Hall calling 30 of every 30 min), Hall 19.1 → 20.5 °C after a ~1 h lag.
+- **From 13:00 the Hall's demand settled at 68-70 % but real heating fell to 3-10 min per 30 (about 15 %), and the Hall stalled at 21.0-21.3 °C for four hours, 0.8 K short of 22**, although it was the only zone asking.
+- After 17:30 (no heat): flat at 21.2, peak 21.3 °C at 18:10. The screed stores over an hour of heat.
+- Net: +0.44 K per hour of real heating.
+
+**Two limits, and which one bit:**
+
+| Limit | Setting here | Effect on the underfloor |
+|---|---|---|
+| Minimum on time | 5 min (the maximum; set 14 Nov) | Applied to the boiler relay only; the downstairs UFH relay ignores it (48-s pulses, 25 Nov) |
+| Demand scaling (F9 curve, 3 cycles/h = 20-min windows) | Fixed by the controller | 70 % zone demand became ~15 % heating time: **this** is what stalled the Hall |
+
+Cycle rate is already at its minimum (3/h), minimum on time at its maximum, advanced load scaling off since 17 Nov (turning it back on would cut underfloor hours further), and rebinding the UFH BDR91 was ruled out (it would run the manifold pump on every right cylinder reheat). None of the settings reach the scaling itself.
+
+**Why Evohome struggles with underfloor heating here (design, not a fault):**
+- **Built around radiators.** TPI switching suits emitters that respond in minutes. The HCC80R runs actuators and pump locally; the controller only moderates how much boiler demand the underfloor zones pass on, and the curve is deliberately cautious: a screed floor that overshoots stays too warm for hours, so near setpoint it under-delivers by design.
+- **It assumes decoupled, modulating plumbing.** Honeywell's diagrams show a manifold bypass, often a low-loss header or buffer, and a boiler modulating its flow temperature (OpenTherm). Then the boiler runs low and long, the mixer always has flow, and timing gaps between two controllers don't matter. Here: no manifold bypass, an on/off boiler call through a BDR91, a 65 °C boiler flow the thermostatic mixer has to cut, and radiators and underfloor sharing one boiler call across two hubs. Every gap shows up as overshoot, short burns or cold circulation.
+- **Coarse timing.** RAMSES updates every 3-12 min and 20-min windows suit comfort, not second-by-second coordination of pump, mixer and boiler.
+- **Genuine limits:** one cycle rate per controller shared by radiators and underfloor; no manifold temperature; no per-loop flow control; no usable minimum on time for the UFH relay.
+
+**What closes the gap:** the plumbing side (manifold differential bypass, automatic bypass), Phase 3 (Home Assistant decides the UFH relay from the rooms' real demand, with its own minimum on time: 6 min to start, and the Hall's hour of stored heat suggests 10-15 min would not overshoot), then OpenTherm flow modulation. **Interim, after the leak blocks (from 10 Dec):** +0.5 °C on the underfloor setpoints (a room further below setpoint asks for more and gets a larger slice) or earlier underfloor schedule starts; reversible from the app.
+
+### Lessons
+10. A controller can behave exactly to its specification and still fail the building, because the specification assumed hydraulics that aren't there.
+11. When a room stalls below setpoint with demand still high, compare the demand with the time heat was actually delivered; the gap is the controller's moderation, not the emitter.
+
+## Addendum (9 Dec 2026): optimum start makes the single-zone mornings
+
+Optimum start learns each zone's warm-up rate and starts the slowest first. Downstairs, that is **Dining, at 04:33-04:36 every morning** (05:50 on a mild day), with Family following at 05:09-07:12 and Kitchen/Hall about 06:33: **Dining calls alone for 54-153 minutes daily**. On the plant side, the thermostatic mixer overshoots only on single-zone flow (8 Dec: 12 % of one-zone pumping time above 60 °C, 0 % with two or more zones; heating repo doc 10). Evohome has no way to pin zones to start together while optimum start is on; the options are in [D1](D1-roadmap.md).
+
+### Lesson
+12. Per-zone optimisation is locally sensible and globally awkward: each zone's early start is right for that room, and together they create the plant's worst case.
