@@ -1,5 +1,8 @@
 # Changelog
 
+## [1.18.2] - 2026-12-10 (batch 35)
+- B11 §10: relay comms fault (DhwActuatorCommunicationLost) after a heating-circuit isolation, why the entities couldn't prove RF, why a boost can't test it above the differential, and the button fix. Journal; README where it stands.
+
 ## [1.18.1] - 2026-12-09 (batch 34, repo review)
 - Review fixes: README leak figures updated (~0.02-0.07 bar/day, 1.2 bar basis, underfloor side, Hall share not heat-driven).
 

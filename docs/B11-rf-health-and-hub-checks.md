@@ -108,3 +108,14 @@ The first three-digit field on each line is the RSSI without its minus sign; the
 
 ## 9. Controller batteries (28 Nov 2026)
 Both controllers re-celled with **AA NiMH 2000-2400 mAh**, the only cells the manual allows (the dock charger is sized for them). The downstairs controller's old cells were **over 2500 mAh**, outside the specification, which explains why it never seemed to charge fully on its dock. Wall stats and HR92s stay on lithium or alkaline (not NiMH). No battery-low flags anywhere (27 Nov check).
+
+## 10. A relay comms fault after a heating-circuit isolation (10 Dec 2026)
+
+To work on the left cylinder's zone valve, the **whole heating circuit** was switched off at the consumer unit twice (head off, head back on). Every BDR91 on that circuit power-cycled. At 16:46, nine minutes after power returned, the downstairs hub raised **"Hot Water (Downstairs Hub, Right Cylinder): DhwActuatorCommunicationLost"**: the right cylinder's hot-water BDR91 (13:036609), a relay nobody had touched.
+
+- RAMSES entities for all four BDR91s showed the same "last reported" second: a bulk refresh by the integration, not proof that a relay was transmitting. With the packet log off, it can't confirm RF on its own.
+- A hot-water boost doesn't force a call when the cylinder is above setpoint minus its differential (57 °C against 60), so it can't be used as a comms test then.
+- **Fix:** pressing the BDR91's button switches the relay by hand **and sends the hub a message**; the fault cleared within a minute (17:16-17:17). Press again to hand control back. The hub then owned the relay again; the evening window didn't call (cylinder stayed above ~55 °C), so the first scheduled call after the fault is the next morning's.
+- The actuator for the **left** cylinder carries a label saying "right": labels near the cylinders are not reliable; trace by data.
+
+**Lesson.** After isolating the heating circuit, expect a relay comms fault for up to about an hour; a press of the relay's button clears it without touching bindings.
