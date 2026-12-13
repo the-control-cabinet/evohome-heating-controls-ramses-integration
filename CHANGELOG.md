@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.19.0] - 2026-12-13 (batch 38)
+- B9 addendum: hub moderation measured at the underfloor primary (~12 % relay time at 58-73 % demand; ~0.33 K/h recovery) and phantom underfloor calls (FDD F23).
+- B10 addendum: schedules read as run from setpoint history (get_zone_schedule exposes no attribute), what they show, and a timed `ramses_cc.set_system_mode` one-off.
+- B12: change log 11-13 Dec (Heating Off tests; no settings changed; schedule rework open). README status.
+
 ## [1.18.2] - 2026-12-10 (batch 35)
 - B11 §10: relay comms fault (DhwActuatorCommunicationLost) after a heating-circuit isolation, why the entities couldn't prove RF, why a boost can't test it above the differential, and the button fix. Journal; README where it stands.
 

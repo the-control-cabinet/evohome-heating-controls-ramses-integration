@@ -68,3 +68,12 @@ With sending on, a reload, then the card's refresh: `RP 0006` (change counter) a
 - Maintainer feedback on #1427; then, with agreement, either a local patch (DHW byte 0 = `01`, treat `FF` as failure) or the fixed release.
 - One zone test write on an unused zone with the packet log on: final ack `00`, Confirm from hub, controller screen.
 - A weekly high-temperature hot water heat from HA (`set_dhw_params`) only after the write path is proven; until then both controllers hold 60 °C ([B12](B12-hub-settings-and-change-log.md)).
+
+
+## Addendum 13 Dec 2026: schedules as run, reading them, and a timed mode change
+
+**Reading the schedules.** `ramses_cc.get_zone_schedule` accepted requests for all six underfloor zones but no `schedule` attribute appeared on the zone entities, so the schedules were read **as run** instead: every change of `sensor.ufh_zone_setpoint_<zone>` over ten days, grouped by day ([`tools/schedinfer.py`](https://github.com/the-control-cabinet/heating-plant-monitoring-esphome/blob/main/tools/schedinfer.py)). That also captures overrides and optimum start, which a stored schedule wouldn't show.
+
+**What they show.** Optimum start is on (Dining's morning start moved 04:31-07:19 with the weather); comfort 19.5-20 °C, setback 12 °C, comfort windows 0.5-4 h, Lounge evenings only, weekend lunchtime blocks of 30-120 min. With time constants of 20-23 h and ~0.33 K/h recovery, most windows end before the room arrives; analysis and recommendations in [plant doc 24](https://github.com/the-control-cabinet/heating-plant-monitoring-esphome/blob/main/docs/24-room-thermal-performance-and-heating-strategy.md) (decisions open).
+
+**A timed system-mode change.** To end a Heating Off test at 03:50 with nobody up, a one-off automation called `ramses_cc.set_system_mode` (mode `auto`) on `climate.ctl_01_169754`, checked the controller's `system_mode` attribute after 3 minutes, retried once and pushed the result; it worked first time and was then deleted. Available modes from the action: auto, eco_boost, away, day_off, day_off_eco, heat_off, custom.

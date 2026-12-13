@@ -159,3 +159,11 @@ No hub settings were changed.
 | 8 Dec ~09:15 | Hall permanent override 12 °C (leak block 2, to Thu 10 Dec) | Hall last called 07:35 that morning; held ~19.5 °C all day on gains from neighbouring rooms |
 | 9 Dec ~10:35 | **RAMSES packet log OFF** (ramses_cc options → packet_log, path cleared; [`tools/ramses_packet_log_off.py`](../tools/ramses_packet_log_off.py) via HA's options-flow API) | Diagnostic no longer needed (~2.2 MB/day, 7-day retention); log stopped growing within 150 s, integration reloaded cleanly. Re-enable: same step, path `/config/ramses_rf_logs/` |
 | Decision pending | Dining / Play room / single-zone mornings | Optimum start brings Dining on alone at ~04:35 for 54-153 min daily (manifold overshoot, short burns) and it is still 0.4-0.8 K short at 08:00; Play room 19 °C (for the stairs draught) not measurable. Options in [D1](D1-roadmap.md) |
+
+## Change log 11-13 Dec 2026 (temporary modes for leak tests; no settings changed)
+| When | Change | Why / result |
+|---|---|---|
+| 11 Dec 10:49-16:46 | Six underfloor zones overridden for a sealed-manifold test | The overrides had the wrong setpoints: zones called from ~14:40 and the pump ran against shut valves. Lesson: one system mode beats six overrides |
+| 11 Dec 22:41 → 13 Dec 03:50 | **Downstairs controller: Heating Off** (valves open) | Cold-day leak test (loss ~0) and cooldown time constants (20-23 h); back to Auto at 03:50 by a one-off automation ([B10](B10-schedules-in-home-assistant.md)) |
+| 12 Dec 10:16 → ~14:00 | **Upstairs controller: Heating Off; both hot waters off** | Quiet window for a sealed-manifold run (isolating valve proven to pass) |
+| Open | Underfloor setbacks and schedules | Analysis in [plant doc 24](https://github.com/the-control-cabinet/heating-plant-monitoring-esphome/blob/main/docs/24-room-thermal-performance-and-heating-strategy.md): drop blocks too short to work, raise used rooms' setback from 12 to ~17 °C, Lounge background; one change at a time |

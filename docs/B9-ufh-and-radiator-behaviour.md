@@ -210,3 +210,10 @@ Optimum start learns each zone's warm-up rate and starts the slowest first. Down
 
 ### Lesson
 12. Per-zone optimisation is locally sensible and globally awkward: each zone's early start is right for that room, and together they create the plant's worst case.
+
+
+## Addendum 11-13 Dec 2026: the under-delivery measured at the primary, and phantom calls
+
+**Hub moderation, measured.** A probe on the underfloor primary flow ([plant doc 23](https://github.com/the-control-cabinet/heating-plant-monitoring-esphome/blob/main/docs/23-ufh-primary-probe-mixing-condensing-and-gas-split.md)) shows what the boiler actually sends: on 11 Dec 19:00-19:44 the underfloor zones asked for 58-73 % throughout, but the hub closed the UFH relay for ~2 × 5 min (**~12 %**). Between pulses the HCC80R kept the pump circulating the floor while the primary cooled to 35-45 °C. After a 29 h Heating Off test (12-13 Dec) the floors recovered at only **~0.33 K/h at 85-91 % demand**: the hub, not just the screed, sets the recovery rate.
+
+**Phantom underfloor calls (FDD F23).** On 11 Dec 08:35-10:44 the downstairs controller's heat demand toggled 14 % on its 20-minute cycle while all six zones (01:169754_00-05), the HCC80R outputs and the UFC demand read 0; the UFH relay closed ~2.8 min each time and the boiler fired with the underfloor pump off (7 days: 16 spells, 35.5 burner-minutes). Two more 30 s spells came at 22:02 and 22:22, during radiator calls. Hub settings unchanged since 17 Nov (3 cycles/h, 5 min minimum on, load scaling off); the protocol documentation has the controller's demand as the highest zone demand, with no documented residual, so the cause is unexplained. None occurred in Heating Off. Rule and alarm: F23 / A051.
