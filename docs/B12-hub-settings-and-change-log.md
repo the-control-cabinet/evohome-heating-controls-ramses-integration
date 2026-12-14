@@ -167,3 +167,8 @@ No hub settings were changed.
 | 11 Dec 22:41 → 13 Dec 03:50 | **Downstairs controller: Heating Off** (valves open) | Cold-day leak test (loss ~0) and cooldown time constants (20-23 h); back to Auto at 03:50 by a one-off automation ([B10](B10-schedules-in-home-assistant.md)) |
 | 12 Dec 10:16 → ~14:00 | **Upstairs controller: Heating Off; both hot waters off** | Quiet window for a sealed-manifold run (isolating valve proven to pass) |
 | Open | Underfloor setbacks and schedules | Analysis in [plant doc 24](https://github.com/the-control-cabinet/heating-plant-monitoring-esphome/blob/main/docs/24-room-thermal-performance-and-heating-strategy.md): drop blocks too short to work, raise used rooms' setback from 12 to ~17 °C, Lounge background; one change at a time |
+
+## Planned changes (set 14 Dec 2026)
+| When | Change | Why |
+|---|---|---|
+| From Sat 2 Jan 2027, 4 days | Downstairs hub: underfloor BDR91 13:039497 bound as BOILER CONTROL → BOILER RELAY (from heating zone valve) | Gives the underfloor the 5-min minimum on time; cost ~1.2 h/day of the underfloor valve open during right-cylinder reheats with the pump off. Rollback: rebind as the heating valve, as at the 3 Nov rebuild |

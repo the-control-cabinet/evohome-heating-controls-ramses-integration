@@ -1,5 +1,8 @@
 # Changelog
 
+## [1.20.0] - 2026-12-14 (batch 39)
+- B9: recovery corrected (~0.8-0.9 K/h while calling, not 0.33); addendum on what ends a burn and the underfloor BDR91 binding reopened. B12: planned boiler-relay binding trial (2 Jan) with rollback. README status.
+
 ## [1.19.0] - 2026-12-13 (batch 38)
 - B9 addendum: hub moderation measured at the underfloor primary (~12 % relay time at 58-73 % demand; ~0.33 K/h recovery) and phantom underfloor calls (FDD F23).
 - B10 addendum: schedules read as run from setpoint history (get_zone_schedule exposes no attribute), what they show, and a timed `ramses_cc.set_system_mode` one-off.
