@@ -220,3 +220,8 @@ Optimum start learns each zone's warm-up rate and starts the slowest first. Down
 
 
 **Addendum 14 Dec 2026: what ends a burn, and the underfloor relay's binding reopened.** Of 483 burns (3-13 Dec), ~25 a day are underfloor-alone, median 3.6-5.1 min, mostly ended by the underfloor BDR91 switching off: bound as a *zone valve*, it gets no minimum on time and pulses for 1-3 min every 20 min near setpoint (the radiator BDR91, bound as the upstairs boiler relay, never goes below 5 min). Making the underfloor BDR91 the downstairs boiler relay was rejected on 28 Nov on the belief that the manifold pump would run on every right-cylinder reheat; the data shows the pump follows the HCC80R's zones only (0 min with no zone asking in 61.8 h). Trial from 2 Jan 2027 ([plant doc 25](https://github.com/the-control-cabinet/heating-plant-monitoring-esphome/blob/main/docs/25-boiler-cycling-baseline-and-relay-trial.md)).
+
+## Addendum 14-15 Dec 2026: phantom calls follow the TPI cycle; radiator zones asking at setpoint
+
+- **Phantom underfloor calls (FDD F23):** the Dining-setback lead was refuted - after a setback drop, a phantom spell followed within 60 min for 8-21 % of drops in every zone, none standing out. Spells recur every ~20 min (the TPI cycle) for 2-4 cycles after groups of setbacks: consistent with the hub winding its demand down rather than any zone asking (hypothesis).
+- **Radiator zones asking for heat at or above setpoint (7 days):** 13 radiator-relay minutes a day had only such zones asking, against 207 with a zone below setpoint; valve demand lagging a setback never fired the boiler. One zone with no valve (an open towel rail) and one whose valve never reported demand to the gateway that week were found on the way.

@@ -1,5 +1,8 @@
 # Changelog
 
+## [1.21.0] - 2026-12-15 (batch 40)
+- B11 addendum: remounted hot water relays measured against wired inputs and a packet log; accepted, alerts moved off the radio. B9 addendum: phantom calls follow the TPI cycle; radiator zones asking at setpoint sized (13 min/day). B12: 15 Dec change log (Play room trial, packet log 45 min). README status.
+
 ## [1.20.0] - 2026-12-14 (batch 39)
 - B9: recovery corrected (~0.8-0.9 K/h while calling, not 0.33); addendum on what ends a burn and the underfloor BDR91 binding reopened. B12: planned boiler-relay binding trial (2 Jan) with rollback. README status.
 

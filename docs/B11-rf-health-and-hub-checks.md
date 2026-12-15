@@ -119,3 +119,17 @@ To work on the left cylinder's zone valve, the **whole heating circuit** was swi
 - The actuator for the **left** cylinder carries a label saying "right": labels near the cylinders are not reliable; trace by data.
 
 **Lesson.** After isolating the heating circuit, expect a relay comms fault for up to about an hour; a press of the relay's button clears it without touching bindings.
+
+## Addendum 15 Dec 2026: two relays remounted near a cylinder - what Home Assistant stops hearing
+
+Both hot water BDR91s (13:036609, 13:073145) were remounted on a pattress near a cylinder on 14 Dec. Measured two ways:
+
+| | Before (3-9 Dec) | After (14-15 Dec) |
+|---|---|---|
+| Switches seen by HA vs the wired valve-drive inputs | right 48/48, left 28/28, no lag | 2 of 6 wrong on each (one off seen 7 h late, one 06:00 call missed, one call 19 min late) |
+| Replies heard per request (packet log) | 92 % / 89 % | 70 % / 61 % (45 min, 7-11 frames each) |
+| Median signal | −67 / −70 dBm | −64 / −81 dBm |
+
+The unmoved underfloor relay was also 13 dB weaker in the short sample, so the radio figures are indicative; the switch counts are the firmer evidence. Honeywell: at least 30 cm from metal objects including boiler housings and wall boxes, never on a metal box. **Control was unaffected** - the hub drives the relays and the valves opened on time - so the placement was accepted, and every plant alert that used these relay states now uses the wired valve-drive inputs. Reopen trigger: a hub fault DhwActuatorCommunicationLost (the hub-to-relay link). The packet log ran 45 min and was switched off by the same script (options flow, as in B12).
+
+**Lessons.** HA's relay state is a listener's view, not the control path: measure it against a wired signal before trusting it. A packet-log parser should print sample lines - the first one matched nothing (signed RSSI such as `-55`).

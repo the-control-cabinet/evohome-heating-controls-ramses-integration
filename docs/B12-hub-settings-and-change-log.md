@@ -168,6 +168,12 @@ No hub settings were changed.
 | 12 Dec 10:16 → ~14:00 | **Upstairs controller: Heating Off; both hot waters off** | Quiet window for a sealed-manifold run (isolating valve proven to pass) |
 | Open | Underfloor setbacks and schedules | Analysis in [plant doc 24](https://github.com/the-control-cabinet/heating-plant-monitoring-esphome/blob/main/docs/24-room-thermal-performance-and-heating-strategy.md): drop blocks too short to work, raise used rooms' setback from 12 to ~17 °C, Lounge background; one change at a time |
 
+## Change log 15 Dec 2026
+| When | Change | Why / result |
+|---|---|---|
+| 15 Dec ~11:10 | Upstairs: Play room comfort setpoint 19.0 → 18.5 °C (all periods), trial to 20 Dec | It is held at 19 °C only for the draught into the Dining room; its recoveries run the whole radiator circuit for one room. Judged on Dining mornings and radiator relay minutes (plant doc 24); revert on a noticed draught |
+| 15 Dec 09:15-10:01 | RAMSES packet log ON for 45 min, then OFF (script) | Radio check of the remounted hot water relays (B11) |
+
 ## Planned changes (set 14 Dec 2026)
 | When | Change | Why |
 |---|---|---|
