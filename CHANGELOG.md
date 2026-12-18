@@ -1,5 +1,8 @@
 # Changelog
 
+## [1.22.0] - 2026-12-18 (batch 41)
+- B11 addendum: a radiator valve silent for a week behind a zone sensed by its wall thermostat; revived by new cells and a refit; lessons. B12: 16-18 Dec change log (valve test, service outage, bleed, halves overrides). A3: corrected (the relief valves were kept on 11 Nov). README status.
+
 ## [1.21.0] - 2026-12-15 (batch 40)
 - B11 addendum: remounted hot water relays measured against wired inputs and a packet log; accepted, alerts moved off the radio. B9 addendum: phantom calls follow the TPI cycle; radiator zones asking at setpoint sized (13 min/day). B12: 15 Dec change log (Play room trial, packet log 45 min). README status.
 

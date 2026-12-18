@@ -133,3 +133,14 @@ Both hot water BDR91s (13:036609, 13:073145) were remounted on a pattress near a
 The unmoved underfloor relay was also 13 dB weaker in the short sample, so the radio figures are indicative; the switch counts are the firmer evidence. Honeywell: at least 30 cm from metal objects including boiler housings and wall boxes, never on a metal box. **Control was unaffected** - the hub drives the relays and the valves opened on time - so the placement was accepted, and every plant alert that used these relay states now uses the wired valve-drive inputs. Reopen trigger: a hub fault DhwActuatorCommunicationLost (the hub-to-relay link). The packet log ran 45 min and was switched off by the same script (options flow, as in B12).
 
 **Lessons.** HA's relay state is a listener's view, not the control path: measure it against a wired signal before trusting it. A packet-log parser should print sample lines - the first one matched nothing (signed RSSI such as `-55`).
+
+## Addendum 16-17 Dec 2026: a radiator valve silent for a week behind a normal-looking zone
+
+**What it looked like.** A first-floor bedroom zone (05) showed a room temperature, a setpoint and schedule changes as usual, so nothing looked wrong. Its demand sensor had **no valid value for at least seven days**, and on five spells the room sat 0.4-1.3 K below setpoint for up to 4.5 h with demand blank throughout. The zone's temperature comes from its wall thermostat (T87RF), not the radiator valve, so the zone carried on looking healthy while the valve said nothing.
+
+**Fix.** New batteries and a refit (the valve's screen had shown no low-battery warning). Demand appeared at once (0.0 at 10:18), a local setpoint of 22 reached HA as a temporary override at 10:19, demand rose to 100 % within two minutes and the upstairs boiler relay switched on. The next two calls (07:03 and 17:51 the following day) were 92 % and 95 % within a minute of the setpoint rising. Cause not proven: cells too weak to transmit but fine for the display, or a radio that needed a restart. The old cells stay out, so a repeat would point at the valve itself.
+
+**Lessons.**
+- A zone sensed by a wall thermostat hides a dead radiator valve: check each valve's demand stream, not just the zone.
+- A blank demand is not "zero demand": only a spell below setpoint proves anything.
+- HA stores state changes, so a valve sitting at 0 % sends no new rows; prove it alive with a setpoint above the room temperature.

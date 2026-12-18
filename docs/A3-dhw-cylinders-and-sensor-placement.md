@@ -55,7 +55,7 @@ An unvented cylinder heated indirectly must have an **overheat (high-limit) cut-
 - **Tundish drip sensor** on each tundish: catches relief discharge as it happens.
 - **Outlet temperature** on each cylinder's hot outlet (strap-on NTC into a plant-room ESP32): the real temperature at the top of the cylinder. Comparing it with the CS92 shows how far the top overshoots the setpoint, and confirms the stratification reasoning above with data.
 
-The pressure gauges and drip sensors together diagnose the current tundish drips (expansion vessels and relief valves, which are being replaced) and give lasting protection monitoring for the unvented system.
+The pressure gauges and drip sensors together diagnose the current tundish drips (the expansion vessels were replaced on 11 Nov; the relief valves were kept, and the right one now weeps: see the heating plant repo, doc 05) and give lasting protection monitoring for the unvented system.
 
 ## Cylinder data plate (both cylinders)
 

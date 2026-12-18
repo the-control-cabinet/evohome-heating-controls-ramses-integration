@@ -174,6 +174,14 @@ No hub settings were changed.
 | 15 Dec ~11:10 | Upstairs: Play room comfort setpoint 19.0 → 18.5 °C (all periods), trial to 20 Dec | It is held at 19 °C only for the draught into the Dining room; its recoveries run the whole radiator circuit for one room. Judged on Dining mornings and radiator relay minutes (plant doc 24); revert on a noticed draught |
 | 15 Dec 09:15-10:01 | RAMSES packet log ON for 45 min, then OFF (script) | Radio check of the remounted hot water relays (B11) |
 
+## Change log 16-18 Dec 2026
+| When | Change | Why / result |
+|---|---|---|
+| 16 Dec 10:18-10:33 | Upstairs: zone 05 valve batteries changed and refitted; local setpoint 22 for a test, then back to schedule | The valve had sent no demand for a week (B11); it called 100 % at once |
+| 16 Dec 14:45-16:10 | Boiler isolated and drained for its annual service, then refilled (system topped up 0.92 → 1.33 bar cold) | Service; the hubs saw a heating outage of ~1.5 h |
+| 17 Dec | Radiator bleed, all radiators (no settings changed) | Before balancing; air only in two towel rails |
+| From 19 Dec | Downstairs: underfloor halves held at a permanent 12 °C override, one half per night (A-B-B-A) | Leak isolation test (plant doc 04); overrides cancelled at each switch |
+
 ## Planned changes (set 14 Dec 2026)
 | When | Change | Why |
 |---|---|---|
