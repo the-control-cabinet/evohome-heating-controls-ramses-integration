@@ -1,5 +1,8 @@
 # Changelog
 
+## [1.23.0] - 2026-12-24 (batch 42)
+- B12: 19-24 Dec change log (halves overrides, cold-circulation night). B11 addendum: hot water relay radio, 1 missed of 39. A3 addendum: why the low sensor pocket is acceptable. README status.
+
 ## [1.22.0] - 2026-12-18 (batch 41)
 - B11 addendum: a radiator valve silent for a week behind a zone sensed by its wall thermostat; revived by new cells and a refit; lessons. B12: 16-18 Dec change log (valve test, service outage, bleed, halves overrides). A3: corrected (the relief valves were kept on 11 Nov). README status.
 

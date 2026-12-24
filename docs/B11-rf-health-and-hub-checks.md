@@ -144,3 +144,7 @@ The unmoved underfloor relay was also 13 dB weaker in the short sample, so the r
 - A zone sensed by a wall thermostat hides a dead radiator valve: check each valve's demand stream, not just the zone.
 - A blank demand is not "zero demand": only a spell below setpoint proves anything.
 - HA stores state changes, so a valve sitting at 0 % sends no new rows; prove it alive with a setpoint above the room temperature.
+
+## Addendum 23 Dec 2026: the remounted hot water relays, a week on
+
+From 16 to 23 Dec, against the wired valve inputs: 39 switched spells, **1 missed and 4 "off" messages seen more than 5 minutes late**, against about one in three missed just after the remount. Nothing was changed, so the improvement has no known cause. Reheats were never affected, and the plant alerts stay on the wired inputs. Counted monthly.

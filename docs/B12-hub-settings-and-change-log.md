@@ -182,6 +182,14 @@ No hub settings were changed.
 | 17 Dec | Radiator bleed, all radiators (no settings changed) | Before balancing; air only in two towel rails |
 | From 19 Dec | Downstairs: underfloor halves held at a permanent 12 °C override, one half per night (A-B-B-A) | Leak isolation test (plant doc 04); overrides cancelled at each switch |
 
+## Change log 19-24 Dec 2026
+| When | Change | Why / result |
+|---|---|---|
+| 19 Dec 18:47 → 21 Dec ~09:00 | Downstairs: Dining, Family and Utility (from 21:38) at a permanent 12 °C override | Halves test, half A. Replaces the A-B-B-A nights planned on 18 Dec |
+| 21 Dec ~09:00 → 23 Dec ~09:10 | Kitchen, Lounge and Hall at a permanent 12 °C override | Half B; the leak continued either way ([plant doc 04](https://github.com/the-control-cabinet/heating-plant-monitoring-esphome/blob/main/docs/04-pressure-and-leak-diagnosis.md)). All overrides then cancelled; Dining took ~10 h to recover from two days at 12 °C |
+| 23 Dec 22:27 → 24 Dec ~06:50 | Boiler mode knob OFF; Family Room 22 °C until 06:00 | Cold-circulation night: no loss. Boiler back on; the timed override ended by itself |
+| Dec | Home Assistant 2026.12.2 | - |
+
 ## Planned changes (set 14 Dec 2026)
 | When | Change | Why |
 |---|---|---|

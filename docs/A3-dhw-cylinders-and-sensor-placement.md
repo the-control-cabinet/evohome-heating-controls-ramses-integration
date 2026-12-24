@@ -183,3 +183,7 @@ The hot water zone is fixed as "Hot Water" on the controller and in the app, so 
 
 ## Update (1 Dec 2026): transmitters on pattress boxes
 The two CS92A transmitters (07:000001 left, 07:000002 right) now sit on pattress boxes beside the cylinders, with the probe leads in trunking. The leads were extended with a two-core joint: the probe is a thermistor, so polarity doesn't matter. Both were reporting within minutes (58.6 °C and 60.4 °C). While the right one was disconnected, its hub logged a hot water sensor failure (13:17), which cleared by itself at 13:33. Photos are in the [plant repo](https://github.com/the-control-cabinet/heating-plant-monitoring-esphome/blob/main/docs/05-dhw-cylinders-expansion-and-tundish.md#addendum-1-dec-2026-what-the-inlet-pressures-show-and-why-the-vessels-sit-idle).
+
+### Addendum 24 Dec 2026: why the low pocket is acceptable, in short
+
+The low probe is the last place to get hot, so 60 °C there means the water above is hot too (the top can finish 1-2 K lower), and it sees use early because cold water arrives at the bottom. From 10 to 19 Dec both cylinders reached 59.6 °C or more at the probe every day. Its limits: a low reading does not mean no hot water, and the water below the probe is not measured. Data and method: [plant doc 14](https://github.com/the-control-cabinet/heating-plant-monitoring-esphome/blob/main/docs/14-hot-water-stratification.md).
